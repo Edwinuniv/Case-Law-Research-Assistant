@@ -1,6 +1,7 @@
 """Defence: the online database has no evaluation run (the dump was made before run 2), so the admin pages Runs,
 Compare and Threshold preview are empty. A run saved in eval/runs is loaded into the database as it was.
 Written from the expected behaviour, before the code."""
+import datetime
 import json
 import pytest
 from app.config import DEFAULT_SETTINGS
@@ -28,7 +29,9 @@ def test_an_imported_run_reads_back_like_its_file(clean_db, tmp_path):
     with clean_db.connect() as con:
         run = con.execute("SELECT * FROM eval_runs WHERE id = %s", (run_id,)).fetchone()
     assert run["status"] == "paused" and run["settings"] == SETTINGS             # run 1's file is "paused"                 # the run's own settings
-    assert run["created_at"].isoformat().startswith("2026-11-08T13:05")            # its own date, not today
+    # its own date, not today; compared as a moment: PostgreSQL returns it in the session's time zone
+    # (15:05+02:00 on a machine set to Beirut time is the same moment)
+    assert run["created_at"] == datetime.datetime(2026, 11, 8, 13, 5, tzinfo=datetime.timezone.utc)
     assert "eval_run2.json" in run["note"] and "run 2" in run["note"]
 
 
