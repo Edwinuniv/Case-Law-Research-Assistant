@@ -303,7 +303,9 @@ export default function Story3D({ scenes, statue, coverage }) {
       {/* the text changes with each scene; the buttons under it stay where they are */}
       <div className="st3d-left">
       <div className="st3d-text" key={part} aria-live="polite">
-        {part === 0 ? <span className="lp-kicker">U.S. Supreme Court research, verified</span> : <span className="st3d-n">{part}.</span>}
+        {/* scenes 1-5 show no number (Yasser, 2026-12-23): an invisible line keeps the headline at the same height */}
+        {part === 0 ? <span className="lp-kicker">U.S. Supreme Court research, verified</span>
+                    : <span className="st3d-n" aria-hidden="true" style={{ visibility: "hidden" }}>0.</span>}
         <h1>
           {words.map((w, k) => (
             <span key={k} className={`st3d-w ${(sc.accent ?? [words.length - 1]).includes(k) ? "accent" : ""}`}
