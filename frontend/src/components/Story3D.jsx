@@ -129,6 +129,11 @@ export default function Story3D({ scenes, statue, coverage }) {
       sheet.rotation.x = -Math.PI / 2;
       fan.push(hinge);
     }
+    // where THE PAGE lies once it has landed: on the right-hand pages, the size of a book page; it turns with the fan
+    const pageHinge = group(book); pageHinge.position.y = 0.39;
+    const pageSlot = new THREE.Object3D(); pageSlot.position.set(0.88, 0, 0); pageSlot.rotation.x = -Math.PI / 2;
+    pageHinge.add(pageSlot);
+    const PAGE_SIZE = 1.4;                                // 1.25 x 1.7 sheet x 1.4 = a book page (1.75 x 2.35)
 
     // ---------- the magnifying glass (facing us) ----------
     const glass = group();
@@ -227,11 +232,15 @@ export default function Story3D({ scenes, statue, coverage }) {
       stage(book, t, 8.8, 13.4, V(0, -1.1, 0));
       book.rotation.set(0.35, -0.25 + Math.sin(now * 0.4) * 0.08, 0);
       fan.forEach((h, k) => { h.rotation.z = win(t, 10.3 + k * 0.08, 11.4 + k * 0.08) * (1 - win(t, 12.4, 13.2)) * (0.25 + k * 0.38); });
+      // the landed page turns first and furthest, so it lies on the left-hand pages, then comes back with the others
+      pageHinge.rotation.z = win(t, 10.4, 11.3) * (1 - win(t, 12.4, 13.2)) * 3.0;
+      book.updateMatrixWorld(true);
+      const slotPos = pageSlot.getWorldPosition(V(0, 0, 0)), slotQ = pageSlot.getWorldQuaternion(new THREE.Quaternion());
 
       // THE PAGE: where it is in each part of the film
       pans[1].anchor.getWorldPosition(pt);
       const onPan = pt.clone().add(V(0, 0.08, 0));
-      const onBook = V(book.position.x + 0.15, book.position.y + 0.62, book.position.z + 0.25);
+      const onBook = slotPos;                                                             // lands on the book's right-hand page
       const behind = V(0.1, 1.2, -2), out = V(-2.4, 2.8, 2), floating = V(0, 1.0, 1.6);
       let pos, rest = 0, restRot = null;
       if (t < 1.2) pos = behind;                                                          // hidden behind the statue
@@ -239,17 +248,24 @@ export default function Story3D({ scenes, statue, coverage }) {
       else if (t < 6.0) pos = bezier(out, V(-0.8, 4.8, 1.5), onPan, win(t, 3.4, 6.0));    // to the scale
       else if (t < 7.8) { pos = onPan; rest = 1; restRot = [-Math.PI / 2, 0, 0]; }        // on the pan
       else if (t < 10.3) pos = bezier(onPan, V(3.2, 4.4, 2), onBook, win(t, 7.8, 10.3));  // to the book
-      else if (t < 13.4) { pos = onBook; rest = 1; restRot = [-Math.PI / 2 + 0.35, 0, -0.25 + Math.sin(now * 0.4) * 0.08]; }
+      else if (t < 13.4) { pos = onBook; rest = 1; }                                       // part of the book
       else pos = bezier(onBook, V(0, 1.6, 1.2), floating, win(t, 13.4, 14.4));            // lifts and floats
       if (t >= 14.4) pos = floating.clone().add(V(0, Math.sin(now * 1.1) * 0.06, 0));
       paper.position.copy(pos);
       paper.visible = t > 1.0 && t < 22.6;
-      paper.scale.setScalar((t < 13.4 ? 0.75 : 0.75 + 0.45 * win(t, 13.4, 14.4)) * (1 - win(t, 22, 22.6)));
+      const landW = t < 10.3 ? win(t, 9.5, 10.3) : 1;      // the last part of the flight: it turns and grows into a book page
       const floatW = win(t, 13.4, 14.4);
-      if (rest) paper.rotation.set(...restRot);
-      else if (floatW > 0) paper.rotation.set(-0.15 * floatW + (1 - floatW) * (-Math.PI / 2 + 0.35), Math.sin(now * 0.6) * 0.15, 0);
-      else paper.rotation.set(-0.9 + Math.sin(now * 3) * 0.5, Math.sin(now * 1.3) * 0.8, Math.sin(now * 2.2) * 0.4);
-      bend(rest ? 0.04 : floatW > 0 ? 0.12 + 0.6 * (1 - floatW) : 0.9, now);
+      const bookSize = PAGE_SIZE * book.scale.x;
+      const size = t < 13.4 ? 0.75 + (bookSize - 0.75) * (t > 7.8 ? landW : 0) : bookSize + (1.2 - bookSize) * floatW;
+      paper.scale.setScalar(size * (1 - win(t, 22, 22.6)));
+      if (rest && restRot) paper.rotation.set(...restRot);                                // on the pan
+      else if (rest) paper.quaternion.copy(slotQ);                                        // on the book
+      else if (floatW > 0) paper.quaternion.copy(slotQ).slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.15, Math.sin(now * 0.6) * 0.15, 0)), floatW);
+      else {
+        paper.rotation.set(-0.9 + Math.sin(now * 3) * 0.5, Math.sin(now * 1.3) * 0.8, Math.sin(now * 2.2) * 0.4);
+        if (t > 7.8 && landW > 0) paper.quaternion.slerp(slotQ, landW);
+      }
+      bend(rest ? (restRot ? 0.04 : 0) : floatW > 0 ? 0.12 * floatW + 0.5 * Math.sin(Math.PI * floatW) : 0.9 * (t > 7.8 ? 1 - landW : 1), now);
 
       // 4. the magnifying glass: golden light gathers into it, then it slides across the page
       const glassAt = V(-0.55 + 1.1 * win(t, 15.4, 17.4), 1.15 + Math.sin(now * 2) * 0.04, 2.3);
