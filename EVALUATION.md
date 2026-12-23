@@ -585,6 +585,13 @@ the verifier removed every such sentence, so nothing false was shown, but the an
 **Decision, by the rule:** (3) fails, so follow-ups stay off on the website (setting `follow_ups` false) and these
 numbers are reported; the TEST pairs are not run. A next step, measured with a new rule written first: ask the model
 for one exact quote per sentence in follow-ups too, and show who wrote each earlier passage in the chat history.
+**Before follow-ups run 2 (written 2026-12-23, before running; Edwin).** Not a new design: the same 16 TUNE pairs, the
+same rule and conditions (1)-(4), the same script and tau_abstain 0.20. What changed since run 1, all measured or
+accepted on their own: quote matching v2 (step 8.5: "A ... B" accepted when every piece is in the cited passage;
+F017's removals were of that kind), prompt v2 (accepted 2026-11-20; set locally with prompt_version "v2"), Yasser's
+#142 citation map and #143 case names. Said plainly: this checks whether those changes alone make (3) hold; nothing
+is tuned on these pairs. Same decision as the rule: on only if (1)-(4) all hold; otherwise off and the numbers
+reported. File: eval/runs/followups_tune_<date>.json (the script's name), report beside it.
 
 ## Quote matching v2: quotes with "..." (written 2026-11-20, before any code or measurement; Edwin)
 Why: in run 4 (answer v2) 44 of 105 sentences were removed, 35 of them because their quote joins two real pieces of the
