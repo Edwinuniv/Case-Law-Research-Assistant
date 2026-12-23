@@ -64,7 +64,7 @@ EMAIL_VERIFICATION = os.getenv("EMAIL_VERIFICATION", "1") == "1"   # new passwor
 LOCK_AFTER_FAILED_LOGINS, LOCK_MINUTES = 5, 15            # SR36
 COVERAGE = f"U.S. Supreme Court opinions filed {DATE_FROM[:4]}–{DATE_TO[:4]} (CourtListener release {RELEASE})"
 EXAMPLE_QUESTIONS = [
-    "Did the Supreme Court overrule Chevron deference?",
+    "In Loper Bright Enterprises v. Raimondo, must courts defer to an agency's interpretation of an ambiguous statute?",
     "What standard did the Court adopt for true threats under the First Amendment?",
     "When does the Seventh Amendment require a jury trial for civil penalties?",
 ]

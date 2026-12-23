@@ -739,6 +739,12 @@ AI, said so. Saved as eval/runs/summaries_run3.json.
   0 removals of this kind (all eval/runs/eval_run*.json counted). Cutting names at "and" would need care for real names
   that contain it ("President and Fellows of Harvard College"). It only removes (never shows a wrong name), so the
   guarantee holds; not changed without a rule and a measurement.
+- **"It" for the Court, with a concurrence's passage** (2026-12-23, trying the Loper Bright example with prompt v2).
+  Shown: "It reasoned that the Administrative Procedure Act requires judges to decide "all relevant questions of
+  law" ...", cited to Justice Thomas's concurrence; the sentence before was "The Court held ...", so "It" is the
+  Court. Check 6 looks for the Court named in the sentence ("The Court", "The majority"), not for a pronoun that
+  points back to it. The quote is real and the majority says the same, so nothing false is shown, but the reader sees
+  a concurrence's words as the Court's reasoning. Seen once in 5 tries; not changed without a rule and a measurement.
 **Run 2 reading corrected (2026-11-21, the AI's mistake, AI_LOG).** S003's passage (Riley syllabus, chunk 2680439-2)
 has no holding: only the facts and the procedural history, so the picks gave its content; S003 passes (4). S011's
 passage (Shelby County, 9515886-28) does state the holding ("declare § 4(b) unconstitutional", "no holding on § 5")
