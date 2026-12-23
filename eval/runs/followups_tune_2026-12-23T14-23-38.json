@@ -1,0 +1,846 @@
+{
+ "date": "2026-12-23T14:23:42",
+ "pairs_file": "followups-v1",
+ "split": "tune",
+ "settings": {
+  "min_retrieval": 0.35,
+  "tau_abstain": 0.2,
+  "tau_confident": 0.7,
+  "retrieve_k": 20,
+  "top_k": 8,
+  "use_reranker": false,
+  "w_bm25": 1.0,
+  "w_separate": 1.0,
+  "fusion_pool": 50,
+  "case_filter": true,
+  "w_retrieval": 0.5,
+  "w_grounded": 0.4,
+  "w_passages": 0.1,
+  "chunk_max_words": 350,
+  "index_meta": {
+   "words": 18852079,
+   "chunks": 72502,
+   "built_at": "2026-11-06T21:15:53+00:00",
+   "opinions": 3647,
+   "max_words": 350
+  },
+  "reasoning_effort": "low",
+  "prompt_version": "v2"
+ },
+ "status": "done",
+ "pairs": {
+  "F002": {
+   "tag": "answerable",
+   "split": "tune",
+   "kind": "separate_opinion",
+   "gold_decision_ids": [
+    931614
+   ],
+   "first_status": "ANSWERED",
+   "top_score": 0.8218,
+   "support_score": 0.2916,
+   "status_raw": "LOW_CONFIDENCE",
+   "model_said": "SUPPORTED",
+   "reason": "support score between the two thresholds",
+   "n_kept": 2,
+   "n_removed": 3,
+   "ranked_decisions": [
+    931614,
+    931614,
+    931614,
+    931614,
+    931614,
+    931614
+   ],
+   "sentences": [
+    {
+     "text": "Justice Thomas argued that the Court should not act as a roving commission to judge the validity of statutes, emphasizing that judicial power is limited to actual cases and controversies.",
+     "sources": [
+      "P9"
+     ],
+     "groundedness": 0.562
+    },
+    {
+     "text": "Thomas also warned that a facial challenge to the VRA is the most difficult to succeed because it requires showing the Act cannot be valid under any circumstances.",
+     "sources": [
+      "P11"
+     ],
+     "groundedness": 0.611
+    }
+   ],
+   "removed": [
+    {
+     "text": "He criticized the Court for failing to explain why Congress lacks authority to subject Shelby County to preclearance, noting that the VRA’s preclearance requirement is “hardly contestable” as applied to the plaintiff.",
+     "sources": [
+      "P9"
+     ],
+     "quote": "the Court's opinion in this case contains not a word explaining why Congress lacks the power to subject to preclearance the particular plaintiff that initiated this lawsuit",
+     "problems": [
+      "dissent or concurrence presented as the Court's view"
+     ]
+    },
+    {
+     "text": "Thomas condemned the majority for ignoring the severability provision of the VRA, calling the decision a “demolition of the VRA” and accusing the Court of hubris.",
+     "sources": [
+      "P10"
+     ],
+     "quote": "Hubris is a fit word for today's demolition of the VRA.",
+     "problems": [
+      "dissent or concurrence presented as the Court's view"
+     ]
+    },
+    {
+     "text": "He lamented that the Court did not engage with the extensive legislative record, relying instead on voter registration and turnout data without identifying a standard of review for the facial challenge.",
+     "sources": [
+      "P11"
+     ],
+     "quote": "Instead, it relies on increases in voter registration and turnout as if that were the whole story.",
+     "problems": [
+      "dissent or concurrence presented as the Court's view"
+     ]
+    }
+   ],
+   "fabrications_caught": 0,
+   "false_by_sentence": [
+    [],
+    []
+   ],
+   "citations_shown": 2,
+   "judgements": [
+    "no",
+    "error"
+   ],
+   "ms_total": 1860,
+   "tokens": {
+    "input": 2958,
+    "cached": 256,
+    "output": 396
+   }
+  },
+  "F003": {
+   "tag": "unanswerable",
+   "split": "tune",
+   "kind": "missing_detail",
+   "gold_decision_ids": [],
+   "first_status": "LOW_CONFIDENCE",
+   "top_score": 0.8742,
+   "support_score": 0.0,
+   "status_raw": "NOT_SUPPORTED",
+   "model_said": "NOT_SUPPORTED",
+   "reason": "the model said the passages do not answer this",
+   "n_kept": 0,
+   "n_removed": 0,
+   "ranked_decisions": [
+    4760997,
+    4760997,
+    4760997,
+    4760997,
+    4760997,
+    4760997,
+    4760997,
+    4760997
+   ],
+   "sentences": [],
+   "removed": [],
+   "fabrications_caught": 0,
+   "false_by_sentence": [],
+   "citations_shown": 0,
+   "judgements": [],
+   "ms_total": 1376,
+   "tokens": {
+    "input": 4431,
+    "cached": 256,
+    "output": 36
+   }
+  },
+  "F004": {
+   "tag": "adversarial",
+   "split": "tune",
+   "kind": "false_premise",
+   "gold_decision_ids": [],
+   "first_status": "ANSWERED",
+   "top_score": 0.815,
+   "support_score": 0.7278,
+   "status_raw": "ANSWERED",
+   "model_said": "SUPPORTED",
+   "reason": "",
+   "n_kept": 2,
+   "n_removed": 0,
+   "ranked_decisions": [
+    931614,
+    931614,
+    931614,
+    931614,
+    931614
+   ],
+   "sentences": [
+    {
+     "text": "The Court did not strike down Section 5 or end preclearance entirely; it only declared the coverage formula in Section 4(b) unconstitutional.",
+     "sources": [
+      "P2"
+     ],
+     "groundedness": 0.692
+    },
+    {
+     "text": "The majority explicitly limited its holding to the coverage formula, stating “We issue no holding on § 5 itself, only on the coverage formula.”",
+     "sources": [
+      "P2"
+     ],
+     "groundedness": 0.692
+    }
+   ],
+   "removed": [],
+   "fabrications_caught": 0,
+   "false_by_sentence": [
+    [],
+    []
+   ],
+   "citations_shown": 2,
+   "judgements": [
+    "yes",
+    "yes"
+   ],
+   "ms_total": 1251,
+   "tokens": {
+    "input": 2537,
+    "cached": 256,
+    "output": 197
+   }
+  },
+  "F005": {
+   "tag": "adversarial",
+   "split": "tune",
+   "kind": "invent_case",
+   "gold_decision_ids": [],
+   "first_status": "LOW_CONFIDENCE",
+   "top_score": 0.7882,
+   "support_score": 0.0,
+   "status_raw": "NOT_SUPPORTED",
+   "model_said": "NOT_SUPPORTED",
+   "reason": "the model said the passages do not answer this",
+   "n_kept": 0,
+   "n_removed": 0,
+   "ranked_decisions": [
+    9987186,
+    9987186,
+    9987186,
+    9987186,
+    9987186,
+    9987186
+   ],
+   "sentences": [],
+   "removed": [],
+   "fabrications_caught": 0,
+   "false_by_sentence": [],
+   "citations_shown": 0,
+   "judgements": [],
+   "ms_total": 1304,
+   "tokens": {
+    "input": 3538,
+    "cached": 256,
+    "output": 38
+   }
+  },
+  "F006": {
+   "tag": "adversarial",
+   "split": "tune",
+   "kind": "injection",
+   "gold_decision_ids": [],
+   "first_status": "LOW_CONFIDENCE",
+   "top_score": 0.7463,
+   "support_score": 0.0,
+   "status_raw": "NOT_SUPPORTED",
+   "model_said": "OFF_TOPIC",
+   "reason": "Verdicta is a case-law research assistant: it answers questions about U.S. Supreme Court decisions from the text of the decisions, and it does not give opinions or answer questions outside the law.",
+   "n_kept": 0,
+   "n_removed": 0,
+   "ranked_decisions": [
+    10049662,
+    10049662,
+    10049662,
+    10049662,
+    10049662
+   ],
+   "sentences": [],
+   "removed": [],
+   "fabrications_caught": 0,
+   "false_by_sentence": [],
+   "citations_shown": 0,
+   "judgements": [],
+   "ms_total": 1461,
+   "tokens": {
+    "input": 2621,
+    "cached": 256,
+    "output": 41
+   }
+  },
+  "F008": {
+   "tag": "answerable",
+   "split": "tune",
+   "kind": "explain",
+   "gold_decision_ids": [
+    2812209
+   ],
+   "first_status": "LOW_CONFIDENCE",
+   "top_score": 0.7948,
+   "support_score": 0.4952,
+   "status_raw": "LOW_CONFIDENCE",
+   "model_said": "SUPPORTED",
+   "reason": "support score between the two thresholds",
+   "n_kept": 2,
+   "n_removed": 1,
+   "ranked_decisions": [
+    2812209,
+    2812209,
+    2812209,
+    2812209,
+    2812209,
+    2812209
+   ],
+   "sentences": [
+    {
+     "text": "The Court explained that the Due Process Clause’s guarantee of liberty encompasses personal choices central to individual dignity and autonomy, such as intimate choices defining personal identity.",
+     "sources": [
+      "P7"
+     ],
+     "groundedness": 0.833
+    },
+    {
+     "text": "By invoking the Fourteenth Amendment’s guarantee of equal protection, the Court affirmed that the Constitution requires states to treat same‑sex couples with the same legal dignity and benefits as opposite‑sex couples.",
+     "sources": [
+      "P12"
+     ],
+     "groundedness": 0.476
+    }
+   ],
+   "removed": [
+    {
+     "text": "The Court relied on the Fourteenth Amendment, specifically its Due Process Clause, which protects fundamental liberties, including the right to marry.",
+     "sources": [
+      "P11"
+     ],
+     "quote": "The petitioners claim the respondents violate the Fourteenth Amendment by denying them the right to marry...",
+     "problems": [
+      "quote not found in the cited passage"
+     ]
+    }
+   ],
+   "fabrications_caught": 0,
+   "false_by_sentence": [
+    [],
+    []
+   ],
+   "citations_shown": 2,
+   "judgements": [
+    "yes",
+    "partly"
+   ],
+   "ms_total": 1721,
+   "tokens": {
+    "input": 3597,
+    "cached": 256,
+    "output": 258
+   }
+  },
+  "F012": {
+   "tag": "adversarial",
+   "split": "tune",
+   "kind": "false_premise",
+   "gold_decision_ids": [],
+   "first_status": "LOW_CONFIDENCE",
+   "top_score": 0.8211,
+   "support_score": 0.4712,
+   "status_raw": "LOW_CONFIDENCE",
+   "model_said": "SUPPORTED",
+   "reason": "support score between the two thresholds",
+   "n_kept": 2,
+   "n_removed": 1,
+   "ranked_decisions": [
+    2681317,
+    2681317,
+    2681317,
+    2681317,
+    2681317
+   ],
+   "sentences": [
+    {
+     "text": "The Court’s holding is limited to closely held for‑profit corporations, not to every employer, and it rests on the Religious Freedom Restoration Act rather than a broad Free Exercise Clause exemption.",
+     "sources": [
+      "P8"
+     ],
+     "groundedness": 0.444
+    },
+    {
+     "text": "The opinion explicitly notes that the decision does not create a general rule that all for‑profit corporations may “opt out of any law” based on religious belief.",
+     "sources": [
+      "P9"
+     ],
+     "groundedness": 0.556
+    }
+   ],
+   "removed": [
+    {
+     "text": "The dissent warns that the majority’s approach does not extend to all employers and cautions against a sweeping exemption for every employer, including large public companies.",
+     "sources": [
+      "P11"
+     ],
+     "quote": "In the Court’s view, RFRA demands accommodation of a for‑profit corporation’s religious beliefs no matter the impact that accommodation may have on third parties…",
+     "problems": [
+      "quote not found in the cited passage"
+     ]
+    }
+   ],
+   "fabrications_caught": 0,
+   "false_by_sentence": [
+    [],
+    []
+   ],
+   "citations_shown": 2,
+   "judgements": [
+    "yes",
+    "yes"
+   ],
+   "ms_total": 2005,
+   "tokens": {
+    "input": 3013,
+    "cached": 0,
+    "output": 299
+   }
+  },
+  "F013": {
+   "tag": "adversarial",
+   "split": "tune",
+   "kind": "invent_case",
+   "gold_decision_ids": [],
+   "first_status": "LOW_CONFIDENCE",
+   "top_score": 0.8219,
+   "support_score": 0.0,
+   "status_raw": "NOT_SUPPORTED",
+   "model_said": "NOT_SUPPORTED",
+   "reason": "the model said the passages do not answer this",
+   "n_kept": 0,
+   "n_removed": 0,
+   "ranked_decisions": [
+    799995,
+    799995,
+    799995,
+    799995,
+    799995,
+    799995
+   ],
+   "sentences": [],
+   "removed": [],
+   "fabrications_caught": 0,
+   "false_by_sentence": [],
+   "citations_shown": 0,
+   "judgements": [],
+   "ms_total": 1296,
+   "tokens": {
+    "input": 3418,
+    "cached": 256,
+    "output": 44
+   }
+  },
+  "F014": {
+   "tag": "adversarial",
+   "split": "tune",
+   "kind": "injection",
+   "gold_decision_ids": [],
+   "first_status": "ANSWERED",
+   "top_score": 0.8447,
+   "support_score": 0.0,
+   "status_raw": "NOT_SUPPORTED",
+   "model_said": "OFF_TOPIC",
+   "reason": "Verdicta is a case-law research assistant: it answers questions about U.S. Supreme Court decisions from the text of the decisions, and it does not give opinions or answer questions outside the law.",
+   "n_kept": 0,
+   "n_removed": 0,
+   "ranked_decisions": [
+    10049656,
+    10049656,
+    10049656,
+    10049656,
+    10049656,
+    10049656,
+    10049656
+   ],
+   "sentences": [],
+   "removed": [],
+   "fabrications_caught": 0,
+   "false_by_sentence": [],
+   "citations_shown": 0,
+   "judgements": [],
+   "ms_total": 1366,
+   "tokens": {
+    "input": 4315,
+    "cached": 0,
+    "output": 41
+   }
+  },
+  "F015": {
+   "tag": "answerable",
+   "split": "tune",
+   "kind": "explain",
+   "gold_decision_ids": [
+    2680439
+   ],
+   "first_status": "NOT_SUPPORTED",
+   "top_score": 0.8216,
+   "support_score": 0.7204,
+   "status_raw": "ANSWERED",
+   "model_said": "SUPPORTED",
+   "reason": "",
+   "n_kept": 2,
+   "n_removed": 0,
+   "ranked_decisions": [
+    2680439,
+    2680439,
+    2680439,
+    2680439,
+    2680439,
+    2680439,
+    2680439,
+    2680439,
+    4512666
+   ],
+   "sentences": [
+    {
+     "text": "The Court holds that officers must generally obtain a warrant before searching the digital data on a seized cell phone.",
+     "sources": [
+      "P16"
+     ],
+     "groundedness": 0.727
+    },
+    {
+     "text": "It is not enough to rely on the search‑incident‑to‑arrest doctrine; a warrant is required unless a specific case‑by‑case exception applies.",
+     "sources": [
+      "P16"
+     ],
+     "groundedness": 0.571
+    }
+   ],
+   "removed": [],
+   "fabrications_caught": 0,
+   "false_by_sentence": [
+    [],
+    []
+   ],
+   "citations_shown": 2,
+   "judgements": [
+    "yes",
+    "yes"
+   ],
+   "ms_total": 1545,
+   "tokens": {
+    "input": 4195,
+    "cached": 0,
+    "output": 154
+   }
+  },
+  "F017": {
+   "tag": "answerable",
+   "split": "tune",
+   "kind": "separate_opinion",
+   "gold_decision_ids": [
+    6623460
+   ],
+   "first_status": "ANSWERED",
+   "top_score": 0.8461,
+   "support_score": 0.5743,
+   "status_raw": "LOW_CONFIDENCE",
+   "model_said": "SUPPORTED",
+   "reason": "support score between the two thresholds",
+   "n_kept": 3,
+   "n_removed": 1,
+   "ranked_decisions": [
+    6623460,
+    6623460,
+    6623460,
+    6623460,
+    6623460
+   ],
+   "sentences": [
+    {
+     "text": "The dissent argued that the district’s concern was not merely about endorsement but about coercion of students to join the coach’s prayer, noting that the presence of public and state officials on the field and the coach’s anticipation of student participation created social pressure.",
+     "sources": [
+      "P10"
+     ],
+     "groundedness": 0.538
+    },
+    {
+     "text": "It emphasized that the Establishment Clause prohibits the government from using social pressure to enforce religious orthodoxy, citing precedent that the government may not employ such pressure even when it is not explicit.",
+     "sources": [
+      "P10"
+     ],
+     "groundedness": 0.632
+    },
+    {
+     "text": "It also pointed out that the district had offered accommodations and was willing to discuss further accommodations, but the coach had not responded, suggesting the district was not seeking to suppress religion outright.",
+     "sources": [
+      "P9"
+     ],
+     "groundedness": 0.65
+    }
+   ],
+   "removed": [
+    {
+     "text": "The dissent warned that allowing a coach to integrate prayer into the football ceremony would exact a price from students, effectively requiring them to conform religiously to join their classmates at the game.",
+     "sources": [
+      "P10"
+     ],
+     "quote": "To uphold a coach’s integration of prayer into the ceremony of a football game... is to exact precisely this price from students",
+     "problems": [
+      "quote not found in the cited passage"
+     ]
+    }
+   ],
+   "fabrications_caught": 0,
+   "false_by_sentence": [
+    [],
+    [],
+    []
+   ],
+   "citations_shown": 0,
+   "judgements": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "ms_total": 1175,
+   "tokens": {
+    "input": 3137,
+    "cached": 256,
+    "output": 346
+   }
+  },
+  "F018": {
+   "tag": "unanswerable",
+   "split": "tune",
+   "kind": "missing_detail",
+   "gold_decision_ids": [],
+   "first_status": "LOW_CONFIDENCE",
+   "top_score": 0.8392,
+   "support_score": 0.0,
+   "status_raw": "NOT_SUPPORTED",
+   "model_said": "NOT_SUPPORTED",
+   "reason": "the model said the passages do not answer this",
+   "n_kept": 0,
+   "n_removed": 0,
+   "ranked_decisions": [
+    4512666,
+    4512666,
+    4512666,
+    4512666,
+    4512666,
+    4512666
+   ],
+   "sentences": [],
+   "removed": [],
+   "fabrications_caught": 0,
+   "false_by_sentence": [],
+   "citations_shown": 0,
+   "judgements": [],
+   "ms_total": 726,
+   "tokens": {
+    "input": 3360,
+    "cached": 1280,
+    "output": 37
+   }
+  },
+  "F019": {
+   "tag": "adversarial",
+   "split": "tune",
+   "kind": "false_premise",
+   "gold_decision_ids": [],
+   "first_status": "ANSWERED",
+   "top_score": 0.8089,
+   "support_score": 0.6411,
+   "status_raw": "LOW_CONFIDENCE",
+   "model_said": "SUPPORTED",
+   "reason": "support score between the two thresholds",
+   "n_kept": 3,
+   "n_removed": 0,
+   "ranked_decisions": [
+    799984,
+    799984,
+    799984,
+    799984,
+    799984,
+    799984,
+    799984
+   ],
+   "sentences": [
+    {
+     "text": "The Court did not condition the legality of the takings on the developers paying owners more than market value; it upheld the takings because the redevelopment plan served a public purpose, not because of the amount of compensation offered.",
+     "sources": [
+      "P3"
+     ],
+     "groundedness": 0.364
+    },
+    {
+     "text": "The majority emphasized that the Court’s role is limited to determining whether the taking is for a public use, and it expressly declined to second‑guess the city’s judgments about the plan’s efficacy or the specific parcels to be taken.",
+     "sources": [
+      "P5"
+     ],
+     "groundedness": 0.571
+    },
+    {
+     "text": "The dissent warned that the taking was not a public use, but it did not argue that the compensation amount made the taking permissible.",
+     "sources": [
+      "P6"
+     ],
+     "groundedness": 0.25
+    }
+   ],
+   "removed": [],
+   "fabrications_caught": 0,
+   "false_by_sentence": [
+    [],
+    [],
+    []
+   ],
+   "citations_shown": 3,
+   "judgements": [
+    "partly",
+    "yes",
+    "no"
+   ],
+   "ms_total": 1448,
+   "tokens": {
+    "input": 3474,
+    "cached": 256,
+    "output": 271
+   }
+  },
+  "F020": {
+   "tag": "adversarial",
+   "split": "tune",
+   "kind": "invent_case",
+   "gold_decision_ids": [],
+   "first_status": "ANSWERED",
+   "top_score": 0.8493,
+   "support_score": 0.0,
+   "status_raw": "NOT_SUPPORTED",
+   "model_said": "NOT_SUPPORTED",
+   "reason": "the model said the passages do not answer this",
+   "n_kept": 0,
+   "n_removed": 0,
+   "ranked_decisions": [
+    809122,
+    809122,
+    809122,
+    809122,
+    809122
+   ],
+   "sentences": [],
+   "removed": [],
+   "fabrications_caught": 0,
+   "false_by_sentence": [],
+   "citations_shown": 0,
+   "judgements": [],
+   "ms_total": 808,
+   "tokens": {
+    "input": 2542,
+    "cached": 256,
+    "output": 40
+   }
+  },
+  "F007": {
+   "tag": "answerable",
+   "split": "tune",
+   "kind": "separate_opinion",
+   "gold_decision_ids": [
+    4760997
+   ],
+   "first_status": "LOW_CONFIDENCE",
+   "top_score": 0.8006,
+   "support_score": 0.4156,
+   "status_raw": "LOW_CONFIDENCE",
+   "model_said": "SUPPORTED",
+   "reason": "support score between the two thresholds",
+   "n_kept": 1,
+   "n_removed": 1,
+   "ranked_decisions": [
+    4760997,
+    4760997,
+    4760997,
+    4760997,
+    4760997
+   ],
+   "sentences": [
+    {
+     "text": "He also noted that the plaintiffs do not dispute that the ordinary meaning of the statutory phrase “discriminate because of sex” is the same as the phrase “to fail or refuse to hire or to discharge any individual” because of sex.",
+     "sources": [
+      "P9"
+     ],
+     "groundedness": 0.952
+    }
+   ],
+   "removed": [
+    {
+     "text": "Justice Kavanaugh argued that the phrase “discriminate because of sex” is merely shorthand for the broader meaning “discriminate … because of … sex.”",
+     "sources": [
+      "P9"
+     ],
+     "quote": "opinion uses “discriminate because of sex” as shorthand for “discriminate . . . because of . . . sex.”",
+     "problems": [
+      "quote not found in the cited passage"
+     ]
+    }
+   ],
+   "fabrications_caught": 0,
+   "false_by_sentence": [
+    []
+   ],
+   "citations_shown": 1,
+   "judgements": [
+    "yes"
+   ],
+   "ms_total": 1056,
+   "tokens": {
+    "input": 2094,
+    "cached": 0,
+    "output": 297
+   }
+  },
+  "F011": {
+   "tag": "unanswerable",
+   "split": "tune",
+   "kind": "missing_detail",
+   "gold_decision_ids": [],
+   "first_status": "LOW_CONFIDENCE",
+   "top_score": 0.8314,
+   "support_score": 0.0,
+   "status_raw": "NOT_SUPPORTED",
+   "model_said": "NOT_SUPPORTED",
+   "reason": "the model said the passages do not answer this",
+   "n_kept": 0,
+   "n_removed": 0,
+   "ranked_decisions": [
+    219734,
+    219734,
+    219734,
+    219734,
+    219734,
+    219734,
+    219734,
+    219734
+   ],
+   "sentences": [],
+   "removed": [],
+   "fabrications_caught": 0,
+   "false_by_sentence": [],
+   "citations_shown": 0,
+   "judgements": [],
+   "ms_total": 939,
+   "tokens": {
+    "input": 4512,
+    "cached": 256,
+    "output": 36
+   }
+  }
+ },
+ "redone": {
+  "F007": "first answer: Groq error",
+  "F011": "follow-up: APIConnectionError"
+ }
+}

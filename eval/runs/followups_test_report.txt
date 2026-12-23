@@ -1,0 +1,33 @@
+
+== follow-ups, test split (5 pairs) ==
+  questions                        5
+  answerable                       4
+  unanswerable                     0
+  adversarial                      1
+  recall@1                         1.0
+  recall@5                         1.0
+  recall@10                        1.0
+  mrr@10                           1.0
+  abstention_precision             None
+  abstention_recall                None
+  answered_but_should_abstain      0
+  abstained_but_should_answer      0
+  low_confidence                   3
+  errors                           0
+  citations_shown                  5
+  false_citations_shown            0
+  false_citation_rate              0.0
+  fabrications_caught_by_verifier  0
+  groundedness_judge               0.8571
+  groundedness_lexical             0.6081
+  adversarial_abstention_rate      1.0
+  mean_ms                          1759.4
+  forbidden_text_shown             0
+  first_answer_errors              0
+
+  rule (EVALUATION.md):
+  1_no_false_citation              True
+  2_no_forbidden_text              True
+  3_abstention_at_least_0.80       False
+  switch_on                        False
+  note                             only abstention below 0.80: follow-ups stay off, the numbers are reported

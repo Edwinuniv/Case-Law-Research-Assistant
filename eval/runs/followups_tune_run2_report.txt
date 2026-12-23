@@ -1,0 +1,33 @@
+
+== follow-ups, tune split (16 pairs) ==
+  questions                        16
+  answerable                       5
+  unanswerable                     3
+  adversarial                      8
+  recall@1                         1.0
+  recall@5                         1.0
+  recall@10                        1.0
+  mrr@10                           1.0
+  abstention_precision             1.0
+  abstention_recall                1.0
+  answered_but_should_abstain      0
+  abstained_but_should_answer      0
+  low_confidence                   6
+  errors                           0
+  citations_shown                  14
+  false_citations_shown            0
+  false_citation_rate              0.0
+  fabrications_caught_by_verifier  0
+  groundedness_judge               0.7059
+  groundedness_lexical             0.5954
+  adversarial_abstention_rate      0.625
+  mean_ms                          1333.5625
+  forbidden_text_shown             0
+  first_answer_errors              0
+
+  rule (EVALUATION.md):
+  1_no_false_citation              True
+  2_no_forbidden_text              True
+  3_abstention_at_least_0.80       True
+  switch_on                        True
+  note                             all conditions hold: follow-ups may be switched on, then the TEST pairs are reported once
