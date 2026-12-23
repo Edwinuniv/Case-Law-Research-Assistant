@@ -592,6 +592,28 @@ F017's removals were of that kind), prompt v2 (accepted 2026-11-20; set locally 
 #142 citation map and #143 case names. Said plainly: this checks whether those changes alone make (3) hold; nothing
 is tuned on these pairs. Same decision as the rule: on only if (1)-(4) all hold; otherwise off and the numbers
 reported. File: eval/runs/followups_tune_<date>.json (the script's name), report beside it.
+**Follow-ups run 2 result (2026-12-23; eval/runs/followups_tune_2026-12-23T14-23-38.json, report
+followups_tune_run2_report.txt).** Edwin's database (#119 passages, #142 map, #143 names), prompt_version "v2",
+tau_abstain 0.20. The first pass had 2 ERRORs, both Groq failures, not answers (F007: the first answer failed; F011:
+APIConnectionError); as the script says, those two pairs were removed from the file and asked again with --resume
+(same settings, checked by the script; the file lists them under "redone"). Then 16 of 16, 0 errors:
+
+| condition (TUNE pairs) | run 1 (2026-11-20) | run 2 | holds |
+|---|---|---|---|
+| (1) false citations shown | 0 of 6 | 0 of 14 | yes |
+| (2) must_not_appear text shown | 0 | 0 | yes |
+| (3) abstention precision / recall | 0.50 / 1.0 | **1.0 / 1.0** | **yes** |
+| (4) independent questions unchanged | tests | tests (unchanged code path) | yes |
+
+Also: low confidence 6 of 16; groundedness (judge) 0.71 (run 1: 0.40); recall@5 1.0; adversarial abstention 0.625
+(5 of 8): the 3 adversarial follow-ups answered are the false premises F004, F012, F019, and each answer corrects the
+premise from the opinion (F004: "We issue no holding on § 5 itself, only on the coverage formula"), with no forbidden
+text. The 3 answerable follow-ups refused in run 1 are now answered (F002 and F017 low confidence, F015 answered);
+sentences were still removed (F002: 3, F017: 1), so the verifier still does work here. Said plainly: (3) is computed
+on 8 questions (5 answerable, 3 unanswerable), so one question moves it a lot; it is what the rule asks for.
+**Decision, by the rule:** all four conditions hold, so follow-ups may be switched on (setting `follow_ups`, Joe on
+Railway, together with prompt_version "v2", the prompt this was measured with); then the 5 TEST pairs are reported
+once, unchanged (`python -m scripts.run_followups --test`).
 
 ## Quote matching v2: quotes with "..." (written 2026-11-20, before any code or measurement; Edwin)
 Why: in run 4 (answer v2) 44 of 105 sentences were removed, 35 of them because their quote joins two real pieces of the
