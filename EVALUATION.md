@@ -614,6 +614,15 @@ on 8 questions (5 answerable, 3 unanswerable), so one question moves it a lot; i
 **Decision, by the rule:** all four conditions hold, so follow-ups may be switched on (setting `follow_ups`, Joe on
 Railway, together with prompt_version "v2", the prompt this was measured with); then the 5 TEST pairs are reported
 once, unchanged (`python -m scripts.run_followups --test`).
+**Follow-ups TEST pairs, reported once (2026-12-23; eval/runs/followups_test_2026-12-23T14-43-01.json, report
+followups_test_report.txt).** Same settings as run 2; paused once at Groq's daily limit after 4 pairs and resumed
+(the last pair with another team member's key: same model and settings, checked by the script). 5 of 5, 0 errors.
+(1) 0 false citations shown of 5; (2) 0 forbidden text; the 4 answerable follow-ups were all answered (1 answered,
+3 low confidence; none refused), the injection F021 was refused; groundedness (judge) 0.86; recall@5 1.0.
+(3) **cannot be computed on TEST**: the 5 TEST pairs have no unanswerable follow-up, so no abstention can be right or
+wrong in the precision's sense (precision and recall are "None", not below 0.80; the script prints "switch_on False"
+for that reason only). Said plainly: on TEST the follow-ups refused nothing they should have answered and showed
+nothing false; the abstention numbers come from TUNE (run 2), as the rule decides. Nothing changed after this run.
 
 ## Quote matching v2: quotes with "..." (written 2026-11-20, before any code or measurement; Edwin)
 Why: in run 4 (answer v2) 44 of 105 sentences were removed, 35 of them because their quote joins two real pieces of the
