@@ -78,7 +78,7 @@ Supervisor: Georges Salloum. Repo: https://github.com/Edwinuniv/Case-Law-Researc
 After each step is done, update the checklist below. Mark done steps with ✓ and add a one-line
 note on what was built. If a step is blocked (waiting on a teammate), mark it with ⏳ and say why.
 
-Step numbers and names below match the guide's headings exactly. Status as of 2026-12-27.
+Step numbers and names below match the guide's headings exactly. Status as of 2026-12-23.
 
 ### Week 0 — Setup (team; guide pages 7-10)
 - [x] 0.1-0.5 Repo skeleton, docker-compose (PostgreSQL + pgvector), requirements, .env.example (Yasser, commit 6c30a9f)
