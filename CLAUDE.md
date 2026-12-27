@@ -194,7 +194,7 @@ Step numbers and names below match the guide's headings exactly. Status as of 20
 - [x] Proposal report (Edwin reviewed, 2026-12-23) — Verdicta_FYP_Proposal_Report_Dec2026_fixed.docx: "live" -> "accepted" for prompt v2, summaries "off until switched on", acronyms in full at first use, ERD/SQL removed, foreign-key wording, Symbols section ⏳ Yasser: chapter numbering of figures/tables, an answer screenshot in Testing, install guide in Appendix 1, update the lists
 
 ### Week 9 — Usability test
-- [ ] 9.1 Give the admin login to a classmate who has never seen Verdicta — sheet ready: docs/usability_test.md (PR #118: the 7 tasks, jobs last, run on a local copy with no Groq key; dry run done) ⏳ the classmate's test, then one commit per fix
+- [x] 9.1 Give the admin login to a classmate who has never seen Verdicta — sheet ready: docs/usability_test.md (PR #118). Done December 2026, on the live site as free exploration (computer and phone, sign-up, follow-ups, summaries), with an admin account for the test only (removed, every change undone): evaluation and re-index started from the admin pages, NFR9 met; times not recorded; only difficulty: what the re-index page does; result in docs/usability_test.md and report v5 (section 6.2) ⏳ a line on the re-index page explaining it (Joe's admin page; future work in the report)
 
 ### Week 10 — Improvement (reranker)
 - [x] 10.1 Hypothesis first, committed (Yasser) — merged (PR #35): diagnose_quotes (why gold quotes miss the 8 passages) and the embedding-model rule in EVALUATION.md before measuring
