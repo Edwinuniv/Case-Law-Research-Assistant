@@ -11,7 +11,12 @@ body.ad-dark main{max-width:1400px}
 
 /* ---- the sidebar ---- */
 .ad-side{position:sticky;top:16px;display:flex;flex-direction:column;gap:2px;padding:18px 12px;border-radius:20px;
-  background:var(--card);border:1px solid var(--line)}
+  background:var(--card);border:1px solid var(--line);
+  /* own scrollbar when the menu is taller than the screen (18 items), so the page does not have to move.
+     105px = the menu's top at the top of the page (89px, under the header) + 16px below it, so the last item
+     is reachable before the page scrolls too; border-box: the padding counts inside the maximum height */
+  box-sizing:border-box;max-height:calc(100vh - 105px);overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
 .ad-brand{display:flex;align-items:center;gap:10px;padding:2px 10px 16px;margin-bottom:8px;border-bottom:1px solid var(--line)}
 .ad-brand img{height:40px;width:auto}
 .ad-brand b{display:block;font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:19px;color:#fff;line-height:1.1}
@@ -117,7 +122,8 @@ body.ad-dark main{max-width:1400px}
 /* ---- phone width: the menu becomes a row that scrolls ---- */
 @media(max-width:900px){
   .ad{grid-template-columns:minmax(0,1fr);gap:16px}
-  .ad-side{position:static;flex-direction:row;overflow-x:auto;padding:10px;border-radius:16px;gap:4px}
+  .ad-side{position:static;flex-direction:row;overflow-x:auto;padding:10px;border-radius:16px;gap:4px;
+    max-height:none;overflow-y:visible}
   .ad-brand{border:0;padding:0 8px 0 2px;margin:0}
   .ad-brand small,.ad-who{display:none}
   .ad .ad-side a{white-space:nowrap;padding:8px 12px}
