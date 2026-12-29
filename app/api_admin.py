@@ -3,10 +3,10 @@ EVERY route here is protected by the router itself: CSRF on POST and the admin r
 database at each request (SR35, NFR8). A route cannot be added here without that protection."""
 import datetime
 import threading
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from fastapi.responses import PlainTextResponse, Response
 from pydantic import BaseModel
-from app import api, billing, db, emails, evaluate, exports, logs, notices
+from app import api, billing, corpus_add, db, emails, evaluate, exports, logs, notices
 
 router = APIRouter(prefix="/api/admin",
                    dependencies=[Depends(api.check_csrf), Depends(api.require_admin)])
@@ -333,7 +333,66 @@ def corpus(cite: str = "", offset: int = 0):
                                    FROM decisions ORDER BY date_filed DESC LIMIT 100 OFFSET %s""",
                                 (max(0, offset),)).fetchall()
         reports = con.execute("SELECT * FROM ingestion_reports ORDER BY id DESC LIMIT 5").fetchall()
-    return {"lookup": lookup, "decisions": decisions, "reports": reports, "offset": max(0, offset)}
+    for x in decisions:              # added from this page (SPEC 11, 2026-12-29): can be removed; scope of the evaluation
+        x["added"] = x["decision_id"] >= corpus_add.FIRST_ID
+        x["outside_scope"] = not 2000 <= x["date_filed"].year <= 2024
+    return {"lookup": lookup, "decisions": decisions, "reports": reports, "offset": max(0, offset),
+            "types": list(corpus_add.TYPES)}
+
+
+# ---------------- adding one decision, and removing it (Yasser, SPEC 11, 2026-12-29: the supervisor's request) ----------------
+class NewOpinion(BaseModel):
+    type: str = "majority"
+    author: str = ""
+    text: str = ""
+
+
+class NewDecision(BaseModel):
+    case_name: str = ""
+    date_filed: str = ""
+    citation: str = ""
+    docket_number: str = ""
+    source_url: str = ""
+    licence: str = ""
+    opinions: list[NewOpinion] = []
+
+
+def reload_in_background(what):
+    """The search index (BM25 rebuilt, about 20 s) and the citation index are reloaded in a job (Overview)."""
+    from app.main import load_index          # imported here: app.main imports this file
+
+    def work():
+        load_index()
+        return f"search index reloaded after {what}"
+    return run_in_background("corpus reload", work)
+
+
+@router.post("/corpus/add")
+def corpus_add_decision(body: NewDecision):
+    """Checks, passages and vectors (pgvector), all or nothing; then the reload job."""
+    try:
+        out = corpus_add.add_decision(body.model_dump())
+    except corpus_add.AddError as e:
+        raise HTTPException(e.status, e.message) from None
+    return {**out, "job": reload_in_background(f"adding {out['case_name']}")}
+
+
+@router.post("/corpus/{decision_id}/remove")
+def corpus_remove_decision(decision_id: int):
+    try:
+        out = corpus_add.remove_decision(decision_id)
+    except corpus_add.AddError as e:
+        raise HTTPException(e.status, e.message) from None
+    return {**out, "job": reload_in_background(f"removing {out['case_name']}")}
+
+
+@router.post("/corpus/read-file")
+async def corpus_read_file(file: UploadFile = File(...)):
+    """A .txt or .pdf opinion -> its text, shown in the box to be checked before adding (nothing is written)."""
+    try:
+        return {"text": corpus_add.read_file(file.filename, await file.read())}
+    except corpus_add.AddError as e:
+        raise HTTPException(e.status, e.message) from None
 
 
 class Reindex(BaseModel):

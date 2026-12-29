@@ -33,6 +33,7 @@ def fake_embed(monkeypatch):
         v[:, 0] = 1.0
         return v
     monkeypatch.setattr(embeddings, "embed_passages", embed)
+    monkeypatch.setattr(embeddings, "embed_query", lambda text: np.eye(384, dtype=np.float32)[0])   # Searcher's warm-up
     return sent
 
 
@@ -256,6 +257,7 @@ def c(corpus, monkeypatch, tmp_path):
     monkeypatch.setattr(main, "load_index", lambda: reloads.append(1))
     api.FAILED_BY_IP.clear()
     with TestClient(main.app) as client:
+        reloads.clear()                                   # the start-up load is not the one we test
         client.reloads = reloads
         yield client
 
