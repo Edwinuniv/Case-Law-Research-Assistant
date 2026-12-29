@@ -1066,3 +1066,15 @@ tests and a repair script (SPEC 11 first). What was wrong:
    Asking again and reading the model's raw reply showed the real cause: the picker is sent the user's words, "summarize
    the first citation", with one passage, and picks the sentence that contains a legal citation. Caught by run 6 and
    the raw reply; the next rule is written from the reply, not from a guess.
+
+## 2026-12-29 — Adding a decision from the admin Corpus page (branch feature/corpus-add-decision, Yasser)
+Asked Claude for the supervisor's request (add a new document and update pgvector): SPEC rule first, tests from the
+rule, then `app/corpus_add.py`, the admin routes and the form. What was wrong, caught by running the tests:
+1. **The route test counted one reload too many.** It expected one reload of the search index after adding, but the
+   test client also runs the start-up load, so the list held two. The test now ignores the start-up load.
+2. **The search test tried to download the embedding model.** `Searcher()` warms the model up with a query; the test
+   had replaced only the passage embedding, so it tried huggingface.co (refused here). The query embedding is now
+   replaced too. Neither was a bug in the feature; 8 planted bugs (no future-date check, no citation row, CourtListener's
+   row deleted on removal, ids from 1, no header before the passage, bulk decision removable, cluster not linked, counts
+   not updated) were each caught by the tests.
+

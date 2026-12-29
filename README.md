@@ -119,6 +119,14 @@ site keeps searching the old passages. Locally, also delete `data/work/bm25.*` (
 After a change of case names (`python -m scripts.fix_case_names --apply`) restart too: the citation index keeps the
 names in memory. Saved demo answers point to passages: make them again afterwards (`scripts.make_demo_answers`).
 
+### Adding a decision (admin, Corpus page; Yasser, 2026-12-29)
+Admin > Corpus & citations > **Add a decision**: case name, date filed, citation (optional), licence, and one or more
+opinions (type, author, text pasted or read from a `.txt`/`.pdf` file into the box, to be checked first). The server cuts
+the text into passages with the current chunk size, embeds them with bge-small into pgvector, records the citation (the
+lookup then says IN OUR CORPUS), and reloads the search in a job shown on the Overview (about 20 s, no restart needed).
+Only an added decision (id from 900,000,000 up) has a **Remove** button. No evaluation is started: the saved runs and
+the report's numbers are about the bulk corpus (2,415 decisions, 2000-2024).
+
 ### In the chat (Edwin, 2026-11-21)
 Under each question: copy, and edit (the new wording is sent as a new question; "< 1 / 2 >" switches between the
 versions, each with its own answer). Under each answer: copy (the sentences with their citations). On the right of a
