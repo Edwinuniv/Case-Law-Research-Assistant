@@ -880,3 +880,26 @@ activity first). Unpinning puts the chat back among the others. (2) Asking in a 
 place. (3) Only the account's own chats (404 otherwise), at most 10 pinned at once (409 for an 11th: unpin one first).
 (4) The time of pinning is kept with the chat (chats.pinned_at, added at start-up like the other new columns), and a
 deleted account's chats go with it. Files of others changed, told: app/db.py, app/api.py, pages/Chat.jsx (Joe).
+
+2026-12-29 - Adding a decision from the admin Corpus page (Yasser, the supervisor's request). Written before the code.
+(1) The Corpus page gets "Add a decision": case name, date filed, citation (optional, e.g. "602 U.S. 1"), docket
+number and source link (optional), licence (required, SR11; filled with "Public domain (opinion of the U.S. Supreme
+Court)"), and one or more opinions, each with its type (majority, plurality, unanimous, concurring, concurring in part,
+dissenting, opinion), its author (optional) and its text. The text is pasted, or read from a .txt or .pdf file the admin
+chooses: the file is only read and shown in the box, so the admin checks the text before adding. (2) Refused before
+anything is written (400, with the reason): a missing name, date, licence or text; a date that is not a date or is in
+the future; an opinion under 50 words; a citation eyecite cannot read. Refused with 409: a citation that is already
+one of our decisions, or the same case name on the same date. (3) Ids: an added decision and its opinions get ids from
+900,000,000 up (CourtListener's are far lower), so they never clash with the bulk data and are recognised as added.
+(4) Indexing, the same way as the re-index but for this decision only: text cleaned (chunking.clean), cut with the
+current chunk size, each passage embedded with bge-small after its header (case, year, opinion, section) and stored in
+chunks with its vector (pgvector). The citation goes into decisions.citations and into the citation table, so the
+lookup and the verifier's check 3 find it IN OUR CORPUS; if CourtListener's table already has that citation for another
+cluster, that cluster is linked to the new decision (cluster_alias) instead. One transaction: all or nothing.
+(5) Then, in a background job shown on the Overview, the search index is reloaded (BM25 is rebuilt, about 20 s; the
+index_meta counts are updated). (6) Only an added decision can be removed (with its opinions, passages, citation rows
+and links), followed by the same reload; the bulk corpus is not edited one decision at a time. (7) No evaluation is
+started: the test questions are about the bulk corpus (2,415 decisions, 2000-2024), and every saved run and number in
+the report is about that corpus. A decision outside 2000-2024 is accepted and marked "outside the evaluated scope" on the
+page. Each addition and removal is saved in ingestion_reports (kinds "added" and "removed") and in the admin log.
+Files of others changed, told: app/api_admin.py and frontend/src/admin/Corpus.jsx (Joe).
