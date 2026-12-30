@@ -289,7 +289,7 @@ export default function Login({ mode = "login", onLogin, email, onVerified }) {
         <Link to="/" className="au-back"><span aria-hidden="true">←</span> Back</Link>
         <ClipboardAnim />
         <div className="au-side-text">
-          <p className="au-quote">Ask the Court. <em>Hear only what it said.</em></p>
+          <p className="au-quote">Ask the Court. <em>Every answer traced to its words.</em></p>
           <ul>
             <li><b>0</b> false citations shown on our test questions</li>
             <li><b>6</b> checks on every sentence</li>
