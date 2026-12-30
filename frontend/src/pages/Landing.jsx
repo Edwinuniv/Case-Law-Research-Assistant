@@ -20,7 +20,7 @@ const STEPS = [
     text: "Your question goes on the scale. Verdicta answers only from U.S. Supreme Court opinions filed from 2000 to 2024, nothing else." },
   { word: "ASK", title: "Ask in plain words.",
     text: "Type it the way you would ask a colleague: \"Can a law require life without parole for a juvenile, with no chance for the judge to consider his age?\"" },
-  { word: "READ", title: "Read the opinions, not the internet.",
+  { word: "READ", title: "Only the Court's own words.", accent: [3, 4],
     text: "Two searches, by meaning and by keywords, run through 72,505 passages of 2,415 decisions. The best 8 go to the model, and only those." },
   { word: "QUOTED", title: "Every quote, word for word.",
     text: "Each sentence must quote the passage it cites, word for word. A quote that is not really there is removed." },
