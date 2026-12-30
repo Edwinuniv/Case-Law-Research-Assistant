@@ -40,8 +40,8 @@
 .c6-card b{display:block;font-family:Georgia,serif;font-weight:500;font-size:20px;margin-bottom:6px;color:#fff}
 .c6-card p{margin:0 0 16px;color:#a8a29e;font-size:15px;line-height:1.55}
 .c6-meter{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.c6-dots{display:flex;gap:3px}
-.c6-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.12);transition:background .3s,box-shadow .3s}
+.c6-dots{display:flex;flex-wrap:wrap;gap:3px;max-width:100%}
+.c6-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.12);transition:background .3s,box-shadow .3s}
 .c6.in .c6-dots i.on{background:var(--c);box-shadow:0 0 8px var(--c)}
 .c6-meter small{font-size:12px;color:#78716c;letter-spacing:.02em}
 .c6-foot{max-width:640px;margin:36px auto 0;color:#78716c;font-size:14px}
