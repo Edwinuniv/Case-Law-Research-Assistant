@@ -811,6 +811,16 @@ saved answers. Visitors cannot (their answers live only in the browser session);
 answer: no model call), with its citations and passages. (3) GET /api/answers/{id} gives an account's own saved-or-not
 answer as it was shown (the same rule as the PDF). (4) Saved answers are deleted with the answer or the account.
 Files of others changed, told: app/db.py (one table), Chat.jsx (which answers are saved), the frontend router (Joe).
+Changed 2026-12-30 (Edwin), written before the code: the saved answers open INSIDE the research page, where the
+user asks questions, not as an information page next to Privacy and Terms. "★ Saved answers" in the chat sidebar
+shows the list in the chat's main area (/research?view=saved) with "← Back to the chat", which returns to the chat
+as it was (the same questions, nothing reloaded); the question box is hidden while the list is shown. /saved
+redirects there, so older links keep working. The list, the opening of an answer and "★ Saved" to remove it are
+unchanged (rules 1-4). Files of others changed, told: Chat.jsx and the frontend router (Joe).
+The same for My account (2026-12-30, Edwin, written before the code): "My account" (header and chat sidebar)
+opens the account's details, password change and deletion in the chat's main area (/research?view=account) with
+"← Back to the chat"; /account redirects there. What the account section does is unchanged (2026-11-20 rules); after
+a deletion the user still lands on the home page, logged out. Files of others changed, told: Chat.jsx, main.jsx (Joe).
 
 2026-11-20 - In-app notifications (Edwin; from CedarPay's notifications, 7 of 7). Written before the code. (1) A bell in
 the header for a logged-in account, with the number of unread notices; opening it shows the latest 20 (newest first)

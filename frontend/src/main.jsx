@@ -27,8 +27,6 @@ import Landing from "./pages/Landing.jsx";
 import Login from "./pages/Login.jsx";
 import Contact from "./pages/Contact.jsx";
 import Pricing from "./pages/Pricing.jsx";
-import Account from "./pages/Account.jsx";
-import Saved from "./pages/Saved.jsx";                     // saved answers (Edwin, SPEC 11, 2026-11-20)                 // my account (Edwin, SPEC 11, 2026-11-20)
 import Privacy from "./pages/Privacy.jsx";
 import Sources from "./pages/Sources.jsx";
 import Terms from "./pages/Terms.jsx";
@@ -97,7 +95,7 @@ function App() {
         {user && (
           <span className="hdr-right">
           {user.role === "user" && <Bell />}
-          {user.role === "user" && <Link to="/account" className="hdr-account">My account</Link>}
+          {user.role === "user" && <Link to="/research?view=account" className="hdr-account">My account</Link>}
           <button className="logout" onClick={logout} title={`Log out ${user.email}`}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
               <path d="M10 17l-5-5 5-5" /><path d="M5 12h11" /></svg>
@@ -120,15 +118,15 @@ function App() {
           <Route path="/verify" element={!user ? <Navigate to="/login" /> : info.email_verified ? <Navigate to="/research" /> :
             <Login mode="verify" email={user.email} onVerified={async () => setInfo(await me())} />} />   {/* SPEC 11, 2026-11-20 */}
           <Route path="/" element={<Landing info={info} />} />  {/* the story of Verdicta, then "Try a question" */}
-          <Route path="/research" element={<Chat info={info} />} />    {/* open to everyone, no account (SR33) */}
+          <Route path="/research" element={<Chat info={info} onAccountDeleted={async () => setInfo(await me())} />} />    {/* open to everyone, no account (SR33) */}
           <Route path="/privacy" element={<Privacy />} />              {/* the site's information pages (Edwin) */}
           <Route path="/terms" element={<Terms />} />
           <Route path="/sources" element={<Sources />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/pricing" element={<Pricing />} />
-          <Route path="/saved" element={user ? <Saved /> : <Navigate to="/login" />} />
+          <Route path="/saved" element={user ? <Navigate to="/research?view=saved" replace /> : <Navigate to="/login" />} />   {/* the list is in the chat now (SPEC 11, 2026-12-30) */}
           <Route path="/account" element={!user ? <Navigate to="/login" /> : user.role === "admin" ? <Navigate to="/admin" /> :
-            <Account onDeleted={async () => setInfo(await me())} />} />            {/* Free or Paid, Stripe test mode (Edwin) */}
+            <Navigate to="/research?view=account" replace />} />   {/* the account section is in the chat now (SPEC 11, 2026-12-30) */}            {/* Free or Paid, Stripe test mode (Edwin) */}
           {user?.role === "admin" && (       // display only: the server refuses /admin and /api/admin to others
             <Route path="/admin" element={<AdminLayout user={user} />}>
               <Route index element={<AdminHome />} />

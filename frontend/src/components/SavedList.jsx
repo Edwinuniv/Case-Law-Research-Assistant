@@ -1,19 +1,18 @@
 // Saved answers (Edwin, SPEC 11, 2026-11-20, from CedarPay's saved beneficiaries): an account's saved answers, newest
 // saved first; each opens as it was shown (GET /api/answers/{id}: no model call), with its citations and passages.
+// Shown inside the research page since 2026-12-30 (SPEC 11): onBack returns to the chat, onRemoved tells the chat
+// which answer is no longer saved (its "☆ Save" button under the answer changes back).
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { api } from "../api.js";
-import Answer from "../components/Answer.jsx";
-import PassagePanel from "../components/PassagePanel.jsx";
-import SitePage from "./SitePage.jsx";
+import Answer from "./Answer.jsx";
+import "./saved.css";
 
 const STATUS = { ANSWERED: "Verified answer", LOW_CONFIDENCE: "Low confidence", NOT_SUPPORTED: "Not supported" };
 
-export default function Saved() {
+export default function SavedList({ onBack, onOpenPassage, onRemoved }) {
   const [list, setList] = useState(null);
   const [opened, setOpened] = useState({});            // query_id -> the answer, once opened
   const [shown, setShown] = useState(null);            // which one is open
-  const [passage, setPassage] = useState(null);
   const [error, setError] = useState("");
   useEffect(() => { api("/bookmarks").then(setList, (e) => setError(e.message)); }, []);
 
@@ -25,16 +24,20 @@ export default function Saved() {
     setShown(id);
   }
   async function unsave(id) {
-    await api("/bookmarks", { query_id: id, saved: false });
+    try { await api("/bookmarks", { query_id: id, saved: false }); } catch (e) { setError(e.message); return; }
     setList(list.filter((b) => b.query_id !== id));
     if (shown === id) setShown(null);
+    onRemoved?.(id);
   }
 
   return (
-    <SitePage kicker="Your account" title="Saved" accent="answers">
-      {error && <p className="sp-err" role="alert">{error}</p>}
-      {list && list.length === 0 && <p>Nothing saved yet. Under an answer, <b>☆ Save</b> keeps it here.{" "}
-        <Link to="/research">Ask a question</Link></p>}
+    <div className="sv">
+      <button type="button" className="sv-back" onClick={onBack}><span aria-hidden="true">←</span> Back to the chat</button>
+      <h1 className="sv-title">Saved <em>answers</em></h1>
+      {error && <p className="sv-err" role="alert">{error}</p>}
+      {!list && !error && <p className="sv-note">Loading…</p>}
+      {list && list.length === 0 && <p className="sv-note">Nothing saved yet. Under an answer, <b>☆ Save</b> keeps it
+        here. <button type="button" className="sv-link" onClick={onBack}>Ask a question</button></p>}
       {list && list.map((b) => (
         <div key={b.query_id} className="sv-item">
           <div className="sv-head">
@@ -45,10 +48,9 @@ export default function Saved() {
             <button className="sv-remove" onClick={() => unsave(b.query_id)} aria-label="Remove from saved answers">★ Saved</button>
           </div>
           {shown === b.query_id && opened[b.query_id] &&
-            <Answer a={opened[b.query_id]} onOpen={(chunkId, quote) => setPassage({ chunkId, quote })} />}
+            <Answer a={opened[b.query_id]} onOpen={onOpenPassage} />}
         </div>
       ))}
-      <PassagePanel open={passage} onClose={() => setPassage(null)} />
-    </SitePage>
+    </div>
   );
 }
