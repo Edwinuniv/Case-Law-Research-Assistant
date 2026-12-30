@@ -6,7 +6,7 @@ import SitePage from "./SitePage.jsx";
 
 export default function Terms() {
   return (
-    <SitePage kicker="Using Verdicta" title="Terms of" accent="use" updated="12 November 2026">
+    <SitePage kicker="Using Verdicta" title="Terms of" accent="use" updated="30 December 2026">
       <div className="sp-card sp-note">
         <strong>Verdicta is a research aid, not legal advice.</strong> It helps you find and read what U.S. Supreme Court
         decisions say. It does not know your situation and is not a lawyer. For a legal problem, ask a qualified lawyer.
@@ -26,7 +26,9 @@ export default function Terms() {
           question. It does not mean the answer is "no".</li>
         <li>An answer can still be incomplete, or miss a later decision or another opinion in the same case. Always check
           the full decision, for example on CourtListener.</li>
-        <li>Each question is answered on its own: earlier questions are not used.</li>
+        <li>Outside a saved chat, each question is answered on its own. In a saved chat, a follow-up question can use the
+          chat's earlier answers, and you can ask to summarise the passages of the last answer: a summary shows the
+          passages' own sentences under their labels, never words of the model.</li>
       </ul>
 
       <h2>Fair use</h2>
@@ -44,7 +46,7 @@ export default function Terms() {
       </ul>
 
       <h2>No guarantee</h2>
-      <p>Verdicta is a student project of ESIB, Université Saint-Joseph. It is provided as it is, without any guarantee
+      <p>Verdicta is a student project of ESIB-INCI, Université Saint-Joseph. It is provided as it is, without any guarantee
         that it is complete, correct or available. We are not responsible for decisions taken on the basis of its
         answers.</p>
 
