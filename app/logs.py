@@ -109,12 +109,18 @@ def as_json(rows):
     return [{k: (v.isoformat() if hasattr(v, "isoformat") else v) for k, v in r.items()} for r in rows]
 
 
-def as_csv(rows):
-    """Rows as CSV text, one row per line, the detail as JSON; for the download buttons."""
+USER_LOG_FIELDS = ["id", "at", "event", "query_id", "detail"]                              # the columns of user_log()
+ADMIN_LOG_FIELDS = ["id", "at", "admin_email", "action", "target_user_id", "status", "detail"]  # and of admin_log()
+
+
+def as_csv(rows, fields=None):
+    """Rows as CSV text, one row per line, the detail as JSON; for the download buttons. With fields, the header row
+    is written even when there is no row (an account with no activity gave a completely empty file)."""
     out = io.StringIO()
     rows = as_json(rows)
-    if rows:
-        w = csv.DictWriter(out, fieldnames=list(rows[0].keys()))
+    names = list(rows[0].keys()) if rows else fields
+    if names:
+        w = csv.DictWriter(out, fieldnames=names)
         w.writeheader()
         for r in rows:
             w.writerow({k: json.dumps(v) if isinstance(v, (dict, list)) else v for k, v in r.items()})
