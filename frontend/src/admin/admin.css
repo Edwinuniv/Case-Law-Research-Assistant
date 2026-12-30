@@ -172,3 +172,6 @@ p.ad-ok{color:var(--ok)}
 .ad-tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--amber);
   color:var(--amber);font-size:11px;white-space:nowrap}
 .ad-tag.muted{border-color:var(--line);color:var(--dim)}
+/* back link above a run or a comparison (the menu marks only the Evaluation page itself) */
+.ad a.ad-back{display:inline-block;margin-bottom:6px;font-size:14px;color:var(--amber);text-decoration:none}
+.ad a.ad-back:hover{text-decoration:underline}
