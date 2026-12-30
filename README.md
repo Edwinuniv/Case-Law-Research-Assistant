@@ -60,14 +60,16 @@ The research page answers one question per message (no follow-up questions, as t
 
 Previews: the admin page "Previews" shows the loading screen (and plays it again), the small loader, the three error
 pages of the site and the server's 401/403 pages, in the chosen appearance; a button crashes the page on purpose.
-My account (/account, a logged-in user account): details and plan, change password, delete the account with its
-questions, chats and ratings (a paid test subscription is cancelled first). Links in the header and the chat sidebar.
+My account (a logged-in user account; "My account" in the header or the chat sidebar): details and plan, change
+password, delete the account with its questions, chats and ratings (a paid test subscription is cancelled first). It
+opens inside the research page (/research?view=account) with "← Back to the chat"; /account redirects there.
 
 Notifications: a bell in the header (user accounts) counts unread notices (welcome, password changed, plan changed,
 account disabled or enabled) and shows the latest 20; opening it marks them read.
 
-Saved answers: a logged-in account keeps an answer with "☆ Save" and finds it on /saved ("★ Saved answers" in the
-chat sidebar), opened as it was shown, with its citations and passages; at most 200.
+Saved answers: a logged-in account keeps an answer with "☆ Save" and finds it with "★ Saved answers" in the chat
+sidebar: the list opens inside the research page (/research?view=saved; /saved redirects there), each answer as it was
+shown, with its citations and passages; "← Back to the chat" returns to the chat as it was. At most 200.
 
 Announcements: on the admin page "Announcements", a short message (information or warning, at most 300 characters,
 up to 30 days) shown as a banner at the top of every page until it ends; visitors can close it.
@@ -118,6 +120,14 @@ site keeps searching the old passages. Locally, also delete `data/work/bm25.*` (
 
 After a change of case names (`python -m scripts.fix_case_names --apply`) restart too: the citation index keeps the
 names in memory. Saved demo answers point to passages: make them again afterwards (`scripts.make_demo_answers`).
+
+### Adding a decision (admin, Corpus page; Yasser, 2026-12-29)
+Admin > Corpus & citations > **Add a decision**: case name, date filed, citation (optional), licence, and one or more
+opinions (type, author, text pasted or read from a `.txt`/`.pdf` file into the box, to be checked first). The server cuts
+the text into passages with the current chunk size, embeds them with bge-small into pgvector, records the citation (the
+lookup then says IN OUR CORPUS), and reloads the search in a job shown on the Overview (about 20 s, no restart needed).
+Only an added decision (id from 900,000,000 up) has a **Remove** button. No evaluation is started: the saved runs and
+the report's numbers are about the bulk corpus (2,415 decisions, 2000-2024).
 
 ### In the chat (Edwin, 2026-11-21)
 Under each question: copy, and edit (the new wording is sent as a new question; "< 1 / 2 >" switches between the

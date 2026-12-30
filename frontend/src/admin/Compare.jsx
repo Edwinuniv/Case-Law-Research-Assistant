@@ -1,6 +1,6 @@
 // Run a (before) against run b (after): worse metrics are flagged in red WITH text ("▼ worse"), not only colour.
 // Every number comes from GET /api/admin/eval/compare. A share or rate (RATE_METRICS) also gets two thin bars.
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { PairBars, RATE_METRICS, StatusBadge } from "./charts.jsx";
 import { num, useLoad, Waiting } from "./useLoad.jsx";
 
@@ -11,6 +11,7 @@ export default function Compare() {
   const worse = d.rows.filter((r) => r.worse).length;
   return (
     <>
+      <Link to="/admin/eval" className="ad-back">← All evaluation runs</Link>
       <h2>Run {d.a} <em>vs</em> run {d.b}</h2>
       <p className="ad-lead">Run {d.a} is before, run {d.b} after, on the {d.split || "whole"} split. {worse} metric(s) got worse.
         Bars: grey = before, amber = after (red when worse).</p>

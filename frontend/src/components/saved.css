@@ -1,0 +1,30 @@
+/* Saved answers inside the research page (Edwin, 2026-11-20; moved from pages/site.css 2026-12-30, SPEC 11) */
+.sv{width:100%;max-width:760px;margin:0 auto;padding:22px 0 30px}
+.sv-back{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit;
+  font-size:13.5px;color:var(--ink,#e7e5e4);background:rgba(255,255,255,.05);border:1px solid var(--edge,rgba(255,255,255,.09))}
+.sv-back:hover{border-color:rgba(245,158,11,.55);background:rgba(245,158,11,.12)}
+.sv-title{font-family:Georgia,serif;font-weight:400;font-size:34px;color:#fff;margin:18px 0 16px}
+.sv-title em{background:linear-gradient(90deg,#fbbf24,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sv-note{color:#a8a29e;font-size:15px}
+.sv-link{background:none;border:0;padding:0;font:inherit;color:#fbbf24;cursor:pointer;text-decoration:underline}
+.sv-err{color:#f87171}
+.sv-item{margin:0 0 12px}
+.sv-head{display:flex;gap:10px;align-items:stretch}
+.sv-open{flex:1;display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px 16px;border-radius:14px;cursor:pointer;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:inherit;font:inherit}
+.sv-open:hover{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.4)}
+.sv-q{font-family:Georgia,serif;font-size:16px;color:#fff}
+.sv-meta{font-size:12.5px;color:#8a837d}
+.sv-remove{flex:none;align-self:center;background:none;border:1px solid rgba(251,191,36,.45);color:#fbbf24;border-radius:999px;
+  padding:6px 13px;font-size:13px;cursor:pointer}
+.sv-remove:hover{background:rgba(251,191,36,.12)}
+.sv-item .an{margin-top:10px}
+@media (max-width:640px){.sv-head{flex-direction:column}.sv-remove{align-self:flex-start}.sv-title{font-size:28px}}
+:root[data-theme="light"] .sv-open{background:#fff;border-color:rgba(20,20,24,.1)}
+:root[data-theme="light"] :is(.sv-q,.sv-title){color:#121216}
+:root[data-theme="light"] .sv-back{color:#121216;background:#fff;border-color:rgba(20,20,24,.12)}
+:root[data-theme="light"] .sv-note{color:#57534e}
+:root[data-theme="light"] .sv-remove{color:#b45309;border-color:rgba(180,83,9,.4)}
+/* "★ Saved answers" in the chat sidebar is a button now (it opens the list in the chat) */
+button.rs-to-admin{width:100%;background:none;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left}
+button.rs-to-admin.on{border-color:rgba(245,158,11,.55);background:rgba(245,158,11,.10)}

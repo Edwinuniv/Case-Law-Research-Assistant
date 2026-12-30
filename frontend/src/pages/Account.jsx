@@ -1,9 +1,11 @@
 // My account (Edwin, SPEC 11, 2026-11-20, from CedarPay's profile): the account's details, its plan, change password,
 // delete the account. For a logged-in 'user' account; the server checks it again on every call (/api/account).
+// Shown inside the research page since 2026-12-30 (SPEC 11): onBack returns to the chat, onSaved opens the saved answers.
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api.js";
-import SitePage from "./SitePage.jsx";
+import "./site.css";                            // the cards and forms of the account section
+import "../components/saved.css";              // the Back button and the title, like the saved answers
 
 function ChangePassword() {
   const [form, setForm] = useState({ current: "", new: "" });
@@ -61,7 +63,7 @@ function DeleteAccount({ google, email, onDeleted }) {
   );
 }
 
-export default function Account({ onDeleted }) {
+export default function Account({ onDeleted, onBack, onSaved }) {
   const [a, setA] = useState(null);
   const [error, setError] = useState("");
   const navigate = useNavigate();
@@ -71,7 +73,10 @@ export default function Account({ onDeleted }) {
     await onDeleted();                                         // then the page learns nobody is logged in
   }
   return (
-    <SitePage kicker="Your account" title="My" accent="account">
+    <div className="sv ac">
+      <button type="button" className="sv-back" onClick={onBack}><span aria-hidden="true">←</span> Back to the chat</button>
+      <h1 className="sv-title">My <em>account</em></h1>
+      <div className="sp-text">
       {error && <p className="sp-err" role="alert">{error}</p>}
       {a && (
         <>
@@ -81,7 +86,7 @@ export default function Account({ onDeleted }) {
             <p><span>Email verified</span><b>{a.email_verified ? "Yes" : <>Not yet · <Link to="/verify">enter the code</Link></>}</b></p>
             <p><span>Sign in with</span><b>{a.google ? "Google" : "Email and password"}</b></p>
             <p><span>Member since</span><b>{a.created_at.slice(0, 10)}</b></p>
-            <p><span>Saved answers</span><b><Link to="/saved">Open them</Link></b></p>
+            <p><span>Saved answers</span><b><button type="button" className="sv-link" onClick={onSaved}>Open them</button></b></p>
             <p><span>Plan</span><b>{a.plan.plan === "paid" ? "Paid" : "Free"} · {a.plan.left_today} of {a.plan.daily_limit}
               {" "}questions left today · <Link to="/pricing">Plans</Link></b></p>
           </div>
@@ -94,6 +99,7 @@ export default function Account({ onDeleted }) {
           <DeleteAccount google={a.google} email={a.email} onDeleted={deleted} />
         </>
       )}
-    </SitePage>
+      </div>
+    </div>
   );
 }

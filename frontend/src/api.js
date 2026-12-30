@@ -39,3 +39,17 @@ async function request(method, path, body) {
   if (data.csrf) csrfToken = data.csrf;      // a new token after login
   return data;
 }
+
+// A file sent as a form (multipart), with the CSRF token: the admin Corpus page reads a .txt or .pdf opinion
+// (Yasser, SPEC 11, 2026-12-29). The browser sets the Content-Type itself, with the boundary.
+export async function upload(path, file) {
+  if (!csrfToken) await me();
+  const form = new FormData();
+  form.append("file", file);
+  const res = await fetch("/api" + path, { method: "POST", headers: { "X-CSRF-Token": csrfToken },
+                                          credentials: "same-origin", body: form });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401) window.location.assign("/login");
+  if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Something went wrong. Please try again.");
+  return data;
+}

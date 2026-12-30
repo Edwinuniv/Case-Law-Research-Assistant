@@ -47,17 +47,22 @@ docker exec case_law_research_assistant-db-1 psql -U verdicta -d postgres -c "DR
 
 ## Results
 
-Date: ________ Classmate (first name or initials, with their OK): ________ Watched by: ________
+Date: December 2026 · Classmate: a classmate who had never seen Verdicta (name not recorded) · Watched by: the team
 
-| # | Time | Done? | Hesitations (where they looked, what they said) |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
-| 6 | | | |
-| 7 | | | |
+**How it was really run (not as planned above):** on the **live site**, not a local copy, and as free exploration, not the
+seven tasks read one by one. For the admin part he was given an administrator account for the test only; it was removed
+afterwards, and the team undid every change he made (nothing failed). The times were not recorded.
+
+| What | Done? | Notes |
+|---|---|---|
+| Public pages on a computer and a phone: every button, scrolling, zoom in and out | yes | found it easy |
+| Sign-up, follow-up questions, passage summaries | yes | found it easy |
+| Task 1: run an evaluation (admin pages only) | yes, started | |
+| Task 6: start a re-index (admin pages only) | yes, started | at first he did not understand what the re-index page does |
+| Tasks 2, 3, 4, 5, 7 as written above | not recorded one by one | covered only by the free exploration |
+
+**NFR9 is met:** someone who did not build the system started an evaluation and a re-index from the admin pages alone.
+Reported in the final report (section 6.2, December 2026).
 
 ## Improvements made after the test
 
@@ -65,4 +70,4 @@ One commit each, message "Week 9: admin usability – ...". Each row names the h
 
 | Hesitation | Change (page title, help text or button label) | Commit |
 |---|---|---|
-| | | |
+| What the re-index page does | A line on the page: what a re-index rebuilds, that it then runs the evaluation, and that it takes long and uses the model quota | not made yet: listed as future work in the report (admin pages are Joe's files) |

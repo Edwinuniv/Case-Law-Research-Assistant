@@ -62,8 +62,10 @@ export default function Home() {
             <button>Re-index + regression run</button>
           </div>
           {msg && <p className="muted">{msg}</p>}
-          <p className="muted">Rebuilds chunks and embeddings from the opinions in the database, then runs every test
-            question. Compare the new run with the previous one on the Evaluation page: worse metrics are flagged.</p>
+          <p className="muted">What it does: cuts every opinion in the database into passages again with this chunk size,
+            computes their vectors again (bge-small), then runs every test question. Compare the new run with the previous one on
+            the Evaluation page: worse metrics are flagged. Needed only after changing the chunk size or the text cleaning; it
+            takes a long time and uses the model's daily quota. To add one decision, use Corpus &amp; citations instead.</p>
         </form>
 
         <div className="ad-card">

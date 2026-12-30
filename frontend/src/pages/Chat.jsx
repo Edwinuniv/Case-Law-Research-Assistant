@@ -11,7 +11,7 @@
 // the open chat's id (none: the server starts a new chat). Whether the model reads the chat's earlier answers is the
 // server's setting follow_ups (off until Edwin's measurement); the page only says which.
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { api, me } from "../api.js";
 import Logo from "../components/Logo.jsx";   // the Verdicta logo for the theme (Edwin, 2026-11-19; was the seal)
 import Answer from "../components/Answer.jsx";
@@ -19,6 +19,8 @@ import PassagePanel from "../components/PassagePanel.jsx";
 import PlansDialog from "../components/PlansDialog.jsx";   // the plans panel (Edwin, 2026-11-16)
 import Working from "../components/Working.jsx";
 import { CopyButton, Navigator, PenIcon, PinIcon, Versions } from "../components/ChatTools.jsx";   // Edwin, SPEC 11, 2026-11-21
+import SavedList from "../components/SavedList.jsx";   // saved answers, shown here since 2026-12-30 (Edwin, SPEC 11)
+import Account from "./Account.jsx";                     // My account, shown here too (Edwin, SPEC 11, 2026-12-30)
 import "./research.css";
 
 const MAX = 1000;                                    // the longest question the server accepts (SR3)
@@ -49,7 +51,7 @@ function shownPath(nodes, pick) {
   }
 }
 
-export default function Chat({ info }) {
+export default function Chat({ info, onAccountDeleted }) {
   const [nodes, setNodes] = useState([]);          // every question asked on this page or in the open chat, with its answer
   const [pick, setPick] = useState({});            // parent id ("root" for none) -> the version shown
   const [editing, setEditing] = useState(null);    // {id, text}: a question being edited
@@ -66,6 +68,11 @@ export default function Chat({ info }) {
   const box = useRef(null);
 
   const account = info.user;                       // logged in: the history is kept on the server
+  // Saved answers open here, in the main area, with the chat kept as it was behind them (Edwin, SPEC 11, 2026-12-30)
+  const [params, setParams] = useSearchParams();
+  const view = account ? params.get("view") : null;          // "saved" or "account": shown instead of the chat
+  const showingSaved = view === "saved";
+  const showingAccount = view === "account" && account?.role === "user";
   const [chatId, setChatId] = useState(null);      // the account's open chat (null: the next question starts one)
   const [left, setLeft] = useState(info.free_questions_left);   // a visitor's free questions; null with an account
   useEffect(() => { setLeft(info.free_questions_left); }, [account?.email]);
@@ -205,8 +212,10 @@ export default function Chat({ info }) {
         {account?.role === "admin" && (   /* back to the admin pages (Edwin, 2026-11-19); the server checks the role */
           <Link to="/admin" className="rs-to-admin"><span aria-hidden="true">←</span> Admin pages</Link>
         )}
-        {account?.role === "user" && <Link to="/account" className="rs-to-admin">My account</Link>}
-        {account && <Link to="/saved" className="rs-to-admin">★ Saved answers</Link>}
+        {account?.role === "user" && <button type="button" className={`rs-to-admin ${showingAccount ? "on" : ""}`}
+                                            onClick={() => { setParams({ view: "account" }); setPanel(false); }}>My account</button>}
+        {account && <button type="button" className={`rs-to-admin ${showingSaved ? "on" : ""}`}
+                            onClick={() => { setParams({ view: "saved" }); setPanel(false); }}>★ Saved answers</button>}
         <div className="rs-side-head">
           <b>{account ? "My chats" : "My questions"}</b>
           <span className="rs-count">{history.length}</span>
@@ -237,11 +246,17 @@ export default function Chat({ info }) {
           <button className="rs-panel-btn" onClick={() => setPanel(true)} aria-label="Show my questions">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" /></svg>
           </button>
-          <span className="rs-bar-title">Ask the Court</span>
+          <span className="rs-bar-title">{showingSaved ? "Saved answers" : showingAccount ? "My account" : "Ask the Court"}</span>
           <span className="rs-bar-meta">U.S. Supreme Court · 2000–2024</span>
-          {started && <button className="rs-bar-new" onClick={newQuestion} disabled={busy}>{account ? "+ New chat" : "+ New question"}</button>}
+          {started && !showingSaved && !showingAccount && <button className="rs-bar-new" onClick={newQuestion} disabled={busy}>{account ? "+ New chat" : "+ New question"}</button>}
         </div>
 
+        {showingAccount ? (
+          <Account onBack={() => setParams({})} onSaved={() => setParams({ view: "saved" })} onDeleted={onAccountDeleted} />
+        ) : showingSaved ? (
+          <SavedList onBack={() => setParams({})} onOpenPassage={(chunkId, quote) => setOpen({ chunkId, quote })}
+                     onRemoved={(id) => setSaved((s) => { const next = new Set(s); next.delete(id); return next; })} />
+        ) : (<>
         {!started && (
           <div className="rs-hero">
             <Logo className="rs-seal" />
@@ -352,6 +367,8 @@ export default function Chat({ info }) {
             </div>
           </>
         )}
+
+        </>)}
 
         <div className="rs-foot">
           <span>This is a research aid, not legal advice. · Data: CourtListener (Free Law Project), public domain.</span>
