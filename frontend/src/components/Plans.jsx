@@ -65,7 +65,7 @@ export function PlanCards({ info, account }) {
       {account?.unlimited && <p className="pl-admin">You are an administrator: no plan and no limit.</p>}
       {plan && <Usage plan={plan} />}
       <div className="pl-cards">
-        {card("free", "Free", "$0", info ? info.free_daily : "…", ["Saved chats and history", "Every answer verified"])}
+        {card("free", "Free", "$0", info ? info.free_daily : "…", ["Saved chats and history", "Follow-up questions and summaries", "Saved answers and answer PDFs", "Every answer verified"])}
         {card("paid", "Paid", info ? info.price_label : "…", info ? info.paid_daily : "…",
               ["Everything in Free", "Cancel at any time"])}
       </div>
