@@ -30,7 +30,7 @@ export default function Contact() {
   return (
     <SitePage kicker="Get in touch" title="Contact" accent="us">
       <p>Verdicta is built by <strong>Yasser Hajj Youssef</strong>, <strong>Edwin Mouawad</strong> and <strong>Joe Bou
-        Karam</strong>, students at ESIB, Université Saint-Joseph, Beirut, supervised by Georges Salloum. Questions about
+        Karam</strong>, students at ESIB-INCI, Université Saint-Joseph, Beirut, supervised by Georges Salloum. Questions about
         the project, a wrong answer, a problem with the site: write to us.</p>
 
       {site?.contact_emails?.length > 0 && (            // one message to all of us: mailto with every address
