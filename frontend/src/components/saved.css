@@ -25,3 +25,6 @@
 :root[data-theme="light"] .sv-back{color:#121216;background:#fff;border-color:rgba(20,20,24,.12)}
 :root[data-theme="light"] .sv-note{color:#57534e}
 :root[data-theme="light"] .sv-remove{color:#b45309;border-color:rgba(180,83,9,.4)}
+/* "★ Saved answers" in the chat sidebar is a button now (it opens the list in the chat) */
+button.rs-to-admin{width:100%;background:none;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left}
+button.rs-to-admin.on{border-color:rgba(245,158,11,.55);background:rgba(245,158,11,.10)}
