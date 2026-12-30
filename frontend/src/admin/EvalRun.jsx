@@ -2,7 +2,7 @@
 // the threshold sweep on the tune split, and every question (wrong outcomes first).
 // Every number comes from GET /api/admin/eval/{id}. The tune split is shown unless the admin chooses test.
 import { useState } from "react";
-import { useParams, useSearchParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { AMBER, Dial, Kpi, Lines, OK, Ring, StatusBadge } from "./charts.jsx";
 import { num, useLoad, Waiting } from "./useLoad.jsx";
 
@@ -23,6 +23,7 @@ export default function EvalRun() {
 
   return (
     <>
+      <Link to="/admin/eval" className="ad-back">← All evaluation runs</Link>
       <h2>Evaluation run <em>{d.run_id}</em></h2>
       <p className="ad-lead">{d.split} split, abstention threshold τ = {d.tau_abstain}{tau ? " (what-if)" : ""}.
         {d.split === "test" && " The test split is reported once, at the end, without changing the thresholds."}</p>
