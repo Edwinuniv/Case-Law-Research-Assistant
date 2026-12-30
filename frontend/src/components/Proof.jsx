@@ -1,7 +1,8 @@
 // The numbers band and the closing call of the landing page.
-// Numbers from the saved TEST report (eval/runs/test_split_run2_reverified_2026-11-09.txt, tau 0.20):
-// 23 citations shown, 0 false; abstention precision 1.0, recall 0.8 (target >= 0.80, NFR3). Corpus: 2,415
-// decisions filed 2000-2024, 72,502 passages. Each number has a small drawing that animates once in view.
+// Numbers from the saved TEST report of the run the site uses (prompt v2 + quote matching v2,
+// eval/runs/test_split_run_v2_reverified_2026-11-20.txt, tau 0.20; was run 2 until 2026-12-30): 30 citations shown,
+// 0 false; abstention precision 0.80, recall 0.80 (target >= 0.80, NFR3). Corpus: 2,415 decisions filed 2000-2024,
+// 72,505 passages. Each number has a small drawing that animates once in view.
 // The closing part shows what "the model never writes a citation" means: the model writes a passage number
 // [P3]; Verdicta turns it into the citation from CourtListener's table.
 import { useEffect, useRef, useState } from "react";
@@ -22,7 +23,7 @@ function useInView(threshold = 0.35) {
   return [ref, inView];
 }
 
-// counts up from 0 to the number ("2,415", "1.0" and "0" keep their format)
+// counts up from 0 to the number ("2,415", "0.80" and "0" keep their format)
 function CountUp({ value, go }) {
   const [shown, setShown] = useState(value.replace(/[0-9]/g, "0"));
   useEffect(() => {
@@ -41,14 +42,14 @@ function CountUp({ value, go }) {
   return <b className="pf-num">{shown}</b>;
 }
 
-const Citations = () => (                          // 23 citations shown on TEST, all real
+const Citations = () => (                          // 30 citations shown on TEST, all real
   <div className="pf-dots23" aria-hidden="true">
-    {Array.from({ length: 23 }, (_, k) => <i key={k} style={{ transitionDelay: `${0.3 + k * 0.05}s` }} />)}
+    {Array.from({ length: 30 }, (_, k) => <i key={k} style={{ transitionDelay: `${0.3 + k * 0.05}s` }} />)}
   </div>
 );
 
-const Gauge = () => {                              // a half dial: 1.0 reached, the 0.80 target (NFR3) marked by a white tick
-  const r = 70, C = Math.PI * r;
+const Gauge = () => {                              // a half dial filled to 0.80, the target (NFR3) marked by a tick
+  const r = 70, C = Math.PI * r * 0.8;
   const at = (v) => { const a = Math.PI * (1 - v); return [90 + r * Math.cos(a), 84 - r * Math.sin(a)]; };
   const [tx, ty] = at(0.8), [ox, oy] = at(0.8).map((c, i) => (c - [90, 84][i]) * 1.2 + [90, 84][i]);
   return (
@@ -81,9 +82,9 @@ const Six = () => (                                // the six checks, in their c
 );
 
 const STATS = [
-  { value: "0", label: "false citations shown", sub: "0 of the 23 citations shown on the test split", Draw: Citations },
-  { value: "1.0", label: "abstention precision", sub: "right each time it said “not supported” · recall 0.8 · white tick: target 0.80", Draw: Gauge },
-  { value: "2,415", label: "Supreme Court decisions", sub: "U.S. Supreme Court opinions filed 2000 to 2024 · 72,502 passages", Draw: Years },
+  { value: "0", label: "false citations shown", sub: "0 of the 30 citations shown on the test split", Draw: Citations },
+  { value: "0.80", label: "abstention precision", sub: "precision and recall both at the 0.80 target · the tick marks the target", Draw: Gauge },
+  { value: "2,415", label: "Supreme Court decisions", sub: "U.S. Supreme Court opinions filed 2000 to 2024 · 72,505 passages", Draw: Years },
   { value: "6", label: "checks on every sentence", sub: "before a visitor sees it", Draw: Six },
 ];
 
@@ -107,13 +108,13 @@ export default function Proof() {
         <h2>The model never writes <em>a citation.</em></h2>
         <p>It points to a numbered passage. Verdicta writes the citation itself, from CourtListener's table, and only
           after the sentence has passed every check.</p>
-        <div className="pf-demo" aria-label="Example: the model writes P3, Verdicta shows Miller v. Alabama, 567 U.S. 460">
+        <div className="pf-demo" aria-label="Example: the model writes P3, Verdicta shows Miller v. Alabama, 567 U.S. 460 (2012), majority opinion (Kagan)">
           <span className="pf-demo-tag">the model writes</span>
           <p className="pf-demo-line">A law may not require life without parole for every juvenile, with no chance for the
             judge to consider age.{" "}
             <span className="pf-swap">
               <span className="pf-p3">[P3]</span>
-              <span className="pf-cite"><i>✓</i> Miller v. Alabama, 567 U.S. 460</span>
+              <span className="pf-cite"><i>✓</i> Miller v. Alabama, 567 U.S. 460 (2012) · Majority opinion (Kagan)</span>
             </span>
           </p>
           <span className="pf-demo-tag right">Verdicta shows</span>
@@ -123,6 +124,7 @@ export default function Proof() {
         <nav className="pf-links" aria-label="Site information">
           <Link to="/privacy">Privacy</Link><Link to="/terms">Terms of use</Link>
           <Link to="/sources">Sources &amp; licences</Link><Link to="/contact">Contact</Link>
+          <Link to="/pricing">Plans</Link>
         </nav>
       </section>
     </>
