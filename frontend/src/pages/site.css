@@ -46,8 +46,8 @@ main:has(.sp){max-width:none;margin:0;padding:0}
 
 /* the links in the site footer (index.html, outside React) */
 footer nav{margin-bottom:6px}
-footer nav a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-footer nav a:hover{color:#d97706}
+footer nav a{color:inherit;text-decoration:none}                  /* like the other footers (2026-12-30) */
+footer nav a:hover{color:#d97706;text-decoration:underline;text-underline-offset:3px}
 body:has(.sp){background:#0c0c0e}                 /* the information pages are dark down to the footer */
 body:has(.sp) footer{border-top-color:rgba(255,255,255,.08);color:#78716c}
 /* "Back" to the main page, at the top left under the site's logo, like the account pages (Yasser, 2026-11-12) */
