@@ -22,7 +22,8 @@ export default function AdminLayout({ user }) {
       <nav className="ad-side" aria-label="Administration">
         <div className="ad-brand"><Logo /><div><b>Verdicta</b><small>Administration</small></div></div>
         {PAGES.map(([path, name]) => (
-          <NavLink key={path} end={path === ""} to={"/admin/" + path}><i aria-hidden="true" />{name}</NavLink>
+          // end: only the page itself is marked, so a run (/admin/eval/7) or a comparison is not shown as "Evaluation"
+          <NavLink key={path} end={path === "" || path === "eval"} to={"/admin/" + path}><i aria-hidden="true" />{name}</NavLink>
         ))}
         {/* straight to the chat as the visitor sees it (Edwin, 2026-11-19); the chat links back for administrators */}
         <Link to="/research" className="ad-to-chat">Open the chat <span aria-hidden="true">→</span></Link>
