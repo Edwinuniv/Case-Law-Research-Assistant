@@ -7,7 +7,7 @@ import SitePage from "./SitePage.jsx";
 
 export default function Privacy() {
   return (
-    <SitePage kicker="Your data" title="Privacy" accent="policy" updated="20 November 2026">
+    <SitePage kicker="Your data" title="Privacy" accent="policy" updated="30 December 2026">
       <div className="sp-card sp-note">
         <strong>In short:</strong> you do not need an account to use Verdicta. We keep the questions typed on the research
         page and the messages sent through the contact form, but no name, no IP address and no browser information with
@@ -17,7 +17,7 @@ export default function Privacy() {
       </div>
 
       <h2>Who we are</h2>
-      <p>Verdicta is a student project of the École Supérieure d'Ingénieurs de Beyrouth (ESIB), Université Saint-Joseph,
+      <p>Verdicta is a student project of the Institut National de Télécommunication et de l'Informatique (ESIB-INCI), Université Saint-Joseph,
         built by Yasser Hajj Youssef, Edwin Mouawad and Joe Bou Karam. You can reach us through the <Link to="/contact">contact
         page</Link>.</p>
 
@@ -93,7 +93,7 @@ export default function Privacy() {
       <h2>How long we keep them</h2>
       <p>Questions, accounts and contact messages are kept with no fixed deletion date. Questions asked without an account
         are not linked to you, so we cannot find them by your name. You can delete your account yourself, with its
-        questions, chats and ratings, on the page "My account"; it is done at once. To have a contact message deleted,
+        questions, chats, saved answers, ratings and notifications, on the page "My account"; it is done at once. To have a contact message deleted,
         write to us from the email address concerned and we will delete it.</p>
 
       <h2>Changes</h2>
