@@ -30,7 +30,8 @@ export default function Corpus() {
   return (
     <>
       <h2>Corpus and <em>citations</em></h2>
-      <p className="ad-lead">Is a citation real, and is it one of our decisions? The same lookup the verifier uses (check 3).</p>
+      <p className="ad-lead">Is a citation real, and is it one of our decisions? The same lookup the verifier uses (check 3).
+        Below it: add a decision to the search, or remove one added here.</p>
       <form className="ad-card" onSubmit={(e) => { e.preventDefault(); setP({ cite: text }); }}>
         <h3>Citation lookup</h3>
         <div className="ad-form">
