@@ -26,7 +26,7 @@ import "./research.css";
 const MAX = 1000;                                    // the longest question the server accepts (SR3)
 // how every answer is made, in three steps (the same numbers as the landing page)
 const STEPS = [
-  ["Search", "72,502 passages of 2,415 decisions, by meaning and by keywords."],
+  ["Search", "72,505 passages of 2,415 decisions, by meaning and by keywords."],
   ["Draft", "The model writes only from the best 8 passages it receives."],
   ["Verify", "Six checks on every sentence; what fails is removed."],
 ];
@@ -374,7 +374,7 @@ export default function Chat({ info, onAccountDeleted }) {
           <span>This is a research aid, not legal advice. · Data: CourtListener (Free Law Project), public domain.</span>
           <nav aria-label="Site information">
             <Link to="/privacy">Privacy</Link><Link to="/terms">Terms of use</Link>
-            <Link to="/sources">Sources &amp; licences</Link><Link to="/contact">Contact</Link>
+            <Link to="/sources">Sources &amp; licences</Link><Link to="/contact">Contact</Link><Link to="/pricing">Plans</Link>
           </nav>
         </div>
       </section>

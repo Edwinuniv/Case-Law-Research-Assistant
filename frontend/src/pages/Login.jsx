@@ -289,7 +289,7 @@ export default function Login({ mode = "login", onLogin, email, onVerified }) {
         <Link to="/" className="au-back"><span aria-hidden="true">←</span> Back</Link>
         <ClipboardAnim />
         <div className="au-side-text">
-          <p className="au-quote">Ask the Court. <em>Hear only what it said.</em></p>
+          <p className="au-quote">Ask the Court. <em>Every answer traced to its words.</em></p>
           <ul>
             <li><b>0</b> false citations shown on our test questions</li>
             <li><b>6</b> checks on every sentence</li>
@@ -322,7 +322,7 @@ export default function Login({ mode = "login", onLogin, email, onVerified }) {
         <p className="au-legal">This is a research aid, not legal advice.</p>
         <nav className="au-links" aria-label="Site information">
           <Link to="/privacy">Privacy</Link><Link to="/terms">Terms of use</Link>
-          <Link to="/sources">Sources &amp; licences</Link><Link to="/contact">Contact</Link>
+          <Link to="/sources">Sources &amp; licences</Link><Link to="/contact">Contact</Link><Link to="/pricing">Plans</Link>
         </nav>
       </section>
     </div>

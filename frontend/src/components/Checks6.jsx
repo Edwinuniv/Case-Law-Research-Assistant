@@ -1,22 +1,23 @@
-// "Six checks. Every sentence." on the landing page, with the real numbers of run 2
-// (eval/runs/eval_run2_reverified.json): the model drafted 99 sentences for the 85 questions; 82 passed every
-// check, 17 were removed. A big ring shows the 99 sentences, coloured by the check that removed them; each
-// check has its own colour and a small ring with its share of the 17. The rings draw themselves when the
+// "Six checks. Every sentence." on the landing page, with the real numbers of the run the live site uses: prompt v2 with
+// quote matching v2 (eval/runs/eval_run_v2_reverified.json; was run 2 until 2026-12-30): the model drafted 129 sentences
+// for the 85 questions; 97 passed every check, 32 were removed (4 failed two checks: 36 failures). A big ring shows the
+// 129 sentences, coloured by the check that removed them; each check has its own colour and a small ring with its share
+// of the 32. The rings draw themselves when the
 // section comes into view.
 import { useEffect, useRef, useState } from "react";
 import "./checks6.css";
 
-const DRAFTED = 99, KEPT = 82;
-// removed: sentences this check removed in run 2 (a sentence can fail more than one check)
+const DRAFTED = 129, KEPT = 97;
+// removed: sentences this check removed in that run (a sentence can fail more than one check)
 const CHECKS = [
-  { title: "It cites what we sent", text: "Each sentence must point to one of the 8 passages the model received, and only those.", color: "#e879f9", removed: 1 },
-  { title: "The quote is really there", text: "Its quote of five words or more is found word for word in the cited passage.", color: "#fb7185", removed: 8 },
-  { title: "The citation exists", text: "Every citation must be in CourtListener's table and come from a retrieved opinion.", color: "#a78bfa", removed: 0 },
-  { title: "The case name matches", text: "Both parties of a case name must match the decision of the cited passage.", color: "#38bdf8", removed: 1 },
-  { title: "Numbers and dates match", text: "Every number and year must appear in the passage, or be the decision's own year.", color: "#34d399", removed: 0 },
-  { title: "A dissent is not the Court", text: "A sentence may not present a dissent or a concurrence as the Court's holding.", color: "#fb923c", removed: 8 },
+  { title: "It cites what we sent", text: "Each sentence must point to one of the 8 passages the model received, and only those.", color: "#e879f9", removed: 0 },
+  { title: "The quote is really there", text: "Its quote of five words or more is found word for word in the cited passage; with “…”, every piece must be there, in order.", color: "#fb7185", removed: 23 },
+  { title: "The citation exists", text: "Every citation must be in CourtListener's table, and come from a retrieved opinion or be written in the cited passage.", color: "#a78bfa", removed: 0 },
+  { title: "The case name matches", text: "Both parties of a case name must match the decision of the cited passage.", color: "#38bdf8", removed: 2 },
+  { title: "Numbers and dates match", text: "Every number and year must appear in the passage, or be the decision's own year.", color: "#34d399", removed: 1 },
+  { title: "A dissent is not the Court", text: "A sentence may not present a dissent or a concurrence as the Court's holding.", color: "#fb923c", removed: 10 },
 ];
-const REMOVED = CHECKS.reduce((s, c) => s + c.removed, 0);   // 18 failures for 17 sentences: one failed two checks
+const REMOVED = CHECKS.reduce((s, c) => s + c.removed, 0);   // 36 failures for 32 sentences: four failed two checks
 
 function Ring({ size, stroke, parts, track = "rgba(255,255,255,.08)", gap = 0, children }) {
   const r = (size - stroke) / 2, C = 2 * Math.PI * r;
@@ -91,13 +92,13 @@ export default function Checks6() {
               <span className="c6-dots" aria-hidden="true">
                 {Array.from({ length: DRAFTED - KEPT }, (_, k) => <i key={k} className={k < c.removed ? "on" : ""} style={{ transitionDelay: `${0.9 + k * 0.04}s` }} />)}
               </span>
-              <small>{c.removed ? `removed ${c.removed} of the 17` : "removed none in run 2"}</small>
+              <small>{c.removed ? `removed ${c.removed} of the ${DRAFTED - KEPT}` : "removed none"}</small>
             </div>
           </article>
         ))}
       </div>
-      <p className="c6-foot">A second, separate checker re-reads every citation a visitor would see. One removed sentence failed
-        two checks, so the six counts add up to 18.</p>
+      <p className="c6-foot">A second, separate checker re-reads every citation a visitor would see. Four removed sentences failed
+        two checks, so the six counts add up to {REMOVED}.</p>
     </section>
   );
 }

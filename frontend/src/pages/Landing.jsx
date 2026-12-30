@@ -21,7 +21,7 @@ const STEPS = [
   { word: "ASK", title: "Ask in plain words.",
     text: "Type it the way you would ask a colleague: \"Can a law require life without parole for a juvenile, with no chance for the judge to consider his age?\"" },
   { word: "READ", title: "Read the opinions, not the internet.",
-    text: "Two searches, by meaning and by keywords, run through 72,502 passages of 2,415 decisions. The best 8 go to the model, and only those." },
+    text: "Two searches, by meaning and by keywords, run through 72,505 passages of 2,415 decisions. The best 8 go to the model, and only those." },
   { word: "QUOTED", title: "Every quote, word for word.",
     text: "Each sentence must quote the passage it cites, word for word. A quote that is not really there is removed." },
   { word: "CHECKED", title: "Every citation, verified.",
@@ -53,13 +53,13 @@ export default function Landing({ info }) {
       <nav className="lp-nav">
         <Link to="/" className="lp-brand"><Logo /> Verdicta</Link>
         <span className="lp-nav-links">
-          <a href="#how">How it works</a>
+          <a href="#how">The six checks</a>
           <Link to="/signup" className="lp-nav-cta">Sign up</Link>
         </span>
       </nav>
 
       <Story3D statue={statue} coverage={info.coverage} scenes={[
-        { title: "Ask the Court. Hear only what it said.", accent: [3, 4, 5, 6],
+        { title: "Ask the Court. Every answer traced to its words.", accent: [3, 4, 5, 6, 7, 8],
           text: "Verdicta answers questions about U.S. Supreme Court decisions and shows only sentences whose citations and quotes were checked against the opinions themselves." },
         STEPS[0], STEPS[2], STEPS[3], STEPS[4]]} />
 
