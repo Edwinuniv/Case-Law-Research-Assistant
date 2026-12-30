@@ -1,6 +1,7 @@
 """JSON API for the React admin pages (step 5.9). Same work as the old Jinja admin pages (guide pp. 56-62, removed in step 5.10).
 EVERY route here is protected by the router itself: CSRF on POST and the admin role checked in the
 database at each request (SR35, NFR8). A route cannot be added here without that protection."""
+import time
 import datetime
 import threading
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
@@ -27,7 +28,12 @@ def run_in_background(kind, work):
 
 def latest_run_id():
     with db.connect() as con:
-        last = con.execute("SELECT id FROM eval_runs WHERE status = 'done' ORDER BY id DESC LIMIT 1").fetchone()
+        # the newest finished run with at least one real answer: a run where every question was an ERROR (no model
+        # key, the daily quota used up) would show recall 0.00 on the Overview (Edwin's admin test, 2026-12-30)
+        last = con.execute("""SELECT r.id FROM eval_runs r WHERE r.status = 'done' AND EXISTS (
+                                  SELECT 1 FROM eval_results e WHERE e.run_id = r.id
+                                  AND coalesce(e.result->>'status_raw', '') <> 'ERROR')
+                              ORDER BY r.id DESC LIMIT 1""").fetchone()
     return last["id"] if last else None
 
 
@@ -38,15 +44,28 @@ DEFAULT_SPLIT = "tune"
 
 
 # ---------------- overview ----------------
+# Counting the 17.9-million-row citation table took about 2.5 s of the Overview's 2.8 s (Edwin's test, 2026-12-30).
+# The table only changes with a data load or when a decision is added or removed here, so the count is kept for
+# 10 minutes and forgotten at once after an addition or a removal.
+CITATION_COUNT = {"n": None, "at": 0.0}
+
+
+def citation_count(con):
+    if CITATION_COUNT["n"] is None or time.time() - CITATION_COUNT["at"] > 600:
+        CITATION_COUNT.update(n=con.execute("SELECT count(*) AS n FROM citations").fetchone()["n"], at=time.time())
+    return CITATION_COUNT["n"]
+
+
 @router.get("/home")
 def home():
     s = db.get_settings()
     with db.connect() as con:
         counts = con.execute("""SELECT (SELECT count(*) FROM decisions) AS decisions,
             (SELECT count(*) FROM opinions) AS opinions, (SELECT count(*) FROM chunks) AS chunks,
-            (SELECT count(*) FROM citations) AS citations, (SELECT count(*) FROM citation_map) AS citation_map,
+            (SELECT count(*) FROM citation_map) AS citation_map,
             (SELECT count(*) FROM test_questions) AS questions,
             (SELECT count(*) FROM query_log WHERE created_at::date = now()::date) AS queries_today""").fetchone()
+        counts["citations"] = citation_count(con)
         jobs = con.execute("SELECT * FROM jobs ORDER BY id DESC LIMIT 6").fetchall()
     last = latest_run_id()
     m = evaluate.metrics(evaluate.load_run(last), s, DEFAULT_SPLIT) if last else None
@@ -374,6 +393,7 @@ def corpus_add_decision(body: NewDecision):
         out = corpus_add.add_decision(body.model_dump())
     except corpus_add.AddError as e:
         raise HTTPException(e.status, e.message) from None
+    CITATION_COUNT["n"] = None                           # the Overview counts the citation table again
     return {**out, "job": reload_in_background(f"adding {out['case_name']}")}
 
 
@@ -383,6 +403,7 @@ def corpus_remove_decision(decision_id: int):
         out = corpus_add.remove_decision(decision_id)
     except corpus_add.AddError as e:
         raise HTTPException(e.status, e.message) from None
+    CITATION_COUNT["n"] = None
     return {**out, "job": reload_in_background(f"removing {out['case_name']}")}
 
 
@@ -430,9 +451,9 @@ def users():
 # ---------------- the two logs (Yasser, SPEC 11, 2026-11-13) ----------------
 # Read by Joe's admin pages (part 2) and by the PDF exports (part 4). ?format=csv downloads the same rows as a
 # file; reading a log is itself written to the admin log (app/logs.py, LOGGED_READS).
-def log_response(rows, fmt, filename):
+def log_response(rows, fmt, filename, fields):
     if fmt == "csv":
-        return Response(logs.as_csv(rows), media_type="text/csv",
+        return Response(logs.as_csv(rows, fields), media_type="text/csv",
                         headers={"Content-Disposition": f'attachment; filename="{filename}"'})
     return logs.as_json(rows)
 
@@ -443,13 +464,13 @@ def user_log(user_id: int, format: str = "json"):
     with db.connect() as con:
         if not con.execute("SELECT 1 FROM users WHERE id = %s", (user_id,)).fetchone():
             raise HTTPException(404, "No such account.")
-    return log_response(logs.user_log(user_id), format, f"verdicta_user_{user_id}_log.csv")
+    return log_response(logs.user_log(user_id), format, f"verdicta_user_{user_id}_log.csv", logs.USER_LOG_FIELDS)
 
 
 @router.get("/log")
 def admin_log(format: str = "json"):
     """Everything the administrators did, newest first."""
-    return log_response(logs.admin_log(), format, "verdicta_admin_log.csv")
+    return log_response(logs.admin_log(), format, "verdicta_admin_log.csv", logs.ADMIN_LOG_FIELDS)
 
 
 # ---------------- PDF exports (Yasser, SPEC 11, 2026-11-13; part 4) ----------------

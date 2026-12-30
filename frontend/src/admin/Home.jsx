@@ -42,9 +42,9 @@ export default function Home() {
             <Kpi label="false citations shown" value={m.false_citations_shown} tone={m.false_citations_shown ? "bad" : "ok"}
                  sub={`of ${m.citations_shown} citations shown`} />
             <div className="ad-gauge"><Dial value={m.abstention_precision} target={NFR3_TARGET} label="Abstention precision" />
-              <span>Abstention precision</span><small>white tick: target 0.80 (NFR3)</small></div>
+              <span>Abstention precision</span><small>tick: target 0.80 (NFR3)</small></div>
             <div className="ad-gauge"><Dial value={m.abstention_recall} target={NFR3_TARGET} label="Abstention recall" />
-              <span>Abstention recall</span><small>white tick: target 0.80 (NFR3)</small></div>
+              <span>Abstention recall</span><small>tick: target 0.80 (NFR3)</small></div>
             <div className="ad-gauge"><Ring value={m["recall@5"]} label="Recall at 5" /><span>Recall@5</span><small>right decision in the top 5</small></div>
             <div className="ad-gauge"><Ring value={m.groundedness_judge} color="#34d399" label="Groundedness" /><span>Groundedness</span><small>the judge said yes</small></div>
           </div>
