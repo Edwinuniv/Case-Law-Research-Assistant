@@ -41,7 +41,9 @@ export default function Eval() {
             <button>Run all test questions now</button>
           </form>
           {msg && <p className="muted">{msg}</p>}
-          <p className="muted">Takes several minutes (about two model calls per question). Follow it under Background jobs on the Overview page.</p>
+          <p className="muted">Takes about 50 minutes for the 85 questions: one model call for the answer, plus one judge call per kept
+            sentence. Groq's daily limit can stop it: the run then shows "paused" below, and continues from the command line
+            (<code>python -m scripts.run_eval --resume RUN_ID</code>). Follow it under Background jobs on the Overview page.</p>
           <form className="ad-form" onSubmit={(e) => { e.preventDefault(); navigate(`/admin/eval/compare?a=${cmp.a}&b=${cmp.b}&split=${cmp.split}`); }}>
             <label className="ad-field">Before (run)<input type="number" required style={{ width: 90 }} value={cmp.a}
                                                           onChange={(e) => setCmp({ ...cmp, a: e.target.value })} /></label>

@@ -77,7 +77,7 @@ export default function Settings() {
           {numberInput("retrieve_k", "Passages after search", "1", 90)}
           {numberInput("top_k", "Passages given to the model", "1", 90)}
           <label><input type="checkbox" checked={!!form.use_reranker} onChange={(e) => set("use_reranker", e.target.checked)} />
-            {" "}Use the reranker (measured in week 10: no gain, so kept off)</label>
+            {" "}Use the reranker (measured on 29 October, step 3.3: no gain, so kept off)</label>
         </div>
         <p><button>Save settings</button> {msg && <span className="muted">{msg}</span>}</p>
       </form>
