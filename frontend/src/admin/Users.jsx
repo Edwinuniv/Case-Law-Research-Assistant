@@ -50,7 +50,7 @@ export default function Users({ user }) {
     <>
       <h2>All <em>accounts</em></h2>
       <p className="ad-lead">{shown.length} account(s): {shown.filter((u) => u.role === "admin").length} administrator(s),
-        {" "}{shown.filter((u) => u.role === "user").length} visitor account(s) ({shown.filter((u) => u.plan === "paid" && u.role === "user").length} paid),
+        {" "}{shown.filter((u) => u.role === "user").length} user account(s) ({shown.filter((u) => u.plan === "paid" && u.role === "user").length} paid),
         {" "}{shown.filter((u) => u.active).length} active. Click an account to see its questions, chats and log.</p>
       {/* PDF exports (Yasser, part 4): the server makes the file; each download is written to the admin log */}
       <p><a className="ad-pdf" href="/api/admin/users/pdf" download>Download all accounts as PDF</a></p>
