@@ -27,7 +27,12 @@ def run_in_background(kind, work):
 
 def latest_run_id():
     with db.connect() as con:
-        last = con.execute("SELECT id FROM eval_runs WHERE status = 'done' ORDER BY id DESC LIMIT 1").fetchone()
+        # the newest finished run with at least one real answer: a run where every question was an ERROR (no model
+        # key, the daily quota used up) would show recall 0.00 on the Overview (Edwin's admin test, 2026-12-30)
+        last = con.execute("""SELECT r.id FROM eval_runs r WHERE r.status = 'done' AND EXISTS (
+                                  SELECT 1 FROM eval_results e WHERE e.run_id = r.id
+                                  AND coalesce(e.result->>'status_raw', '') <> 'ERROR')
+                              ORDER BY r.id DESC LIMIT 1""").fetchone()
     return last["id"] if last else None
 
 
@@ -430,9 +435,9 @@ def users():
 # ---------------- the two logs (Yasser, SPEC 11, 2026-11-13) ----------------
 # Read by Joe's admin pages (part 2) and by the PDF exports (part 4). ?format=csv downloads the same rows as a
 # file; reading a log is itself written to the admin log (app/logs.py, LOGGED_READS).
-def log_response(rows, fmt, filename):
+def log_response(rows, fmt, filename, fields):
     if fmt == "csv":
-        return Response(logs.as_csv(rows), media_type="text/csv",
+        return Response(logs.as_csv(rows, fields), media_type="text/csv",
                         headers={"Content-Disposition": f'attachment; filename="{filename}"'})
     return logs.as_json(rows)
 
@@ -443,13 +448,13 @@ def user_log(user_id: int, format: str = "json"):
     with db.connect() as con:
         if not con.execute("SELECT 1 FROM users WHERE id = %s", (user_id,)).fetchone():
             raise HTTPException(404, "No such account.")
-    return log_response(logs.user_log(user_id), format, f"verdicta_user_{user_id}_log.csv")
+    return log_response(logs.user_log(user_id), format, f"verdicta_user_{user_id}_log.csv", logs.USER_LOG_FIELDS)
 
 
 @router.get("/log")
 def admin_log(format: str = "json"):
     """Everything the administrators did, newest first."""
-    return log_response(logs.admin_log(), format, "verdicta_admin_log.csv")
+    return log_response(logs.admin_log(), format, "verdicta_admin_log.csv", logs.ADMIN_LOG_FIELDS)
 
 
 # ---------------- PDF exports (Yasser, SPEC 11, 2026-11-13; part 4) ----------------
