@@ -62,7 +62,7 @@ Kind regards,<br><span style="font:600 17px/1.8 {SERIF};color:#121216">The Verdi
 &nbsp;·&nbsp;<a href="{e(url("/"))}" style="color:#b45309;text-decoration:none">{e(url("/").split("//")[-1].rstrip("/"))}</a>
 </td></tr></table></td></tr>
 <tr><td style="background:#f7f5f0;padding:20px 40px;font:12px/1.6 {SANS};color:#8a847c;text-align:center">
-{e(note)}<br>Verdicta is a student project of ESIB, Université Saint-Joseph. This is a research aid, not legal advice.<br>
+{e(note)}<br>Verdicta is a student project of ESIB-INCI, Université Saint-Joseph. This is a research aid, not legal advice.<br>
 <a href="{e(url("/privacy"))}" style="color:#8a847c">Privacy</a> · <a href="{e(url("/terms"))}" style="color:#8a847c">Terms</a>
 · <a href="{e(url("/contact"))}" style="color:#8a847c">Contact</a></td></tr>
 </table></td></tr></table></body></html>"""

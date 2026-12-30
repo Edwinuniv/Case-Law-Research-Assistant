@@ -9,7 +9,7 @@ export default function Sources() {
   const [site, setSite] = useState(null);
   useEffect(() => { api("/site").then(setSite).catch(() => setSite({})); }, []);
   return (
-    <SitePage kicker="Where it comes from" title="Sources and" accent="licences" updated="12 November 2026">
+    <SitePage kicker="Where it comes from" title="Sources and" accent="licences" updated="30 December 2026">
       <h2>The court decisions</h2>
       <p>{site?.coverage ? <>Coverage: <strong>{site.coverage}</strong>. </> : null}The decisions, their texts, their
         official citations and the table of every citation come from the bulk data of{" "}
@@ -29,13 +29,15 @@ export default function Sources() {
         <li><strong>gpt-oss-120b</strong>, an open-weight language model released by OpenAI (Apache 2.0 licence), run by
           Groq: it drafts the answer from the passages found.</li>
         <li><strong>bge-small-en-v1.5</strong> by BAAI (MIT licence): finds passages by meaning.</li>
+        <li><strong>BM25</strong> with Snowball stemming (our code, on SciPy): finds passages by their words. The two
+          lists are merged (reciprocal rank fusion) and the best 8 passages go to the model.</li>
         <li><strong>Eyecite</strong> by the Free Law Project: reads legal citations in text.</li>
         <li><strong>PostgreSQL</strong> with <strong>pgvector</strong>, <strong>FastAPI</strong> and <strong>React</strong>:
           the database, the server and the pages.</li>
       </ul>
 
       <h2>The project</h2>
-      <p>Verdicta is a student project of ESIB, Université Saint-Joseph (end-of-semester project P4), supervised by
+      <p>Verdicta is a student project of ESIB-INCI, Université Saint-Joseph (final-year project), supervised by
         Georges Salloum. See the <Link to="/terms">terms of use</Link>: it is a research aid, not legal advice.</p>
     </SitePage>
   );
