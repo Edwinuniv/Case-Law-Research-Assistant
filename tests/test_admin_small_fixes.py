@@ -57,3 +57,16 @@ def test_a_log_with_rows_is_unchanged():
     rows = [{"id": 1, "at": "2026-12-30", "event": "login", "query_id": None, "detail": {"ok": True}}]
     out = list(csv.reader(io.StringIO(logs.as_csv(rows, logs.USER_LOG_FIELDS))))
     assert out[0] == ["id", "at", "event", "query_id", "detail"] and out[1][2] == "login" and out[1][4] == '{"ok": true}'
+
+
+def test_the_overview_counts_citations_and_counts_again_after_a_change(clean_db, monkeypatch):
+    from app import api_admin
+    api_admin.CITATION_COUNT.update(n=None, at=0.0)
+    with clean_db.connect() as con:
+        con.execute("INSERT INTO citations VALUES ('550', 'U.S.', '1', 5)")
+    assert api_admin.home()["counts"]["citations"] == 1
+    with clean_db.connect() as con:
+        con.execute("INSERT INTO citations VALUES ('551', 'U.S.', '1', 6)")
+    assert api_admin.home()["counts"]["citations"] == 1            # kept for 10 minutes: no second slow count
+    api_admin.CITATION_COUNT["n"] = None                           # what an addition or a removal does
+    assert api_admin.home()["counts"]["citations"] == 2
