@@ -84,7 +84,8 @@ export default function Users({ user }) {
           account get one question per browser session.</p>
         <p>Follow-up questions in saved chats: <b>{settings?.follow_ups ? "on" : "off"}</b>{" "}
           <button type="button" className="light" onClick={switchFollowUps}>{settings?.follow_ups ? "Switch off" : "Switch on"}</button></p>
-        <p className="muted">Off until the follow-up measurement meets its rule (EVALUATION.md, Edwin).</p>
+        <p className="muted">Accepted by its rule on the second measurement (EVALUATION.md, 23 December 2026), with prompt v2.
+          {settings?.follow_ups ? "" : " Switch it on to use it."}</p>
         {limitMsg && <p className="muted">{limitMsg}</p>}
       </form>
       <form className="ad-card" onSubmit={create}>
