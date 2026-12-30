@@ -42,6 +42,14 @@ export default function Settings() {
       <p className="ad-lead">Choose thresholds on the tune split (the sweep of an evaluation run and the preview below).
         Report the test split once, at the end, without changing them (EVALUATION.md).</p>
 
+      <div className="ad-card">
+        <h3>Switches in use</h3>
+        <p>Prompt: <b>{form.prompt_version || "v1"}</b> · Case-name filter: <b>{form.case_filter ? "on" : "off"}</b> ·
+          Follow-up questions: <b>{form.follow_ups ? "on" : "off"}</b> · Passage summaries: <b>{form.passage_summaries ? "on" : "off"}</b></p>
+        <p className="muted">Each was switched on only after its rule in EVALUATION.md was met. Follow-ups are switched on the
+          Accounts page; the others from the command line (README).</p>
+      </div>
+
       <form className="ad-card" onSubmit={showPreview}>
         <h3>1. Preview new thresholds on the latest evaluation run</h3>
         <div className="ad-form">
@@ -69,7 +77,7 @@ export default function Settings() {
           {numberInput("retrieve_k", "Passages after search", "1", 90)}
           {numberInput("top_k", "Passages given to the model", "1", 90)}
           <label><input type="checkbox" checked={!!form.use_reranker} onChange={(e) => set("use_reranker", e.target.checked)} />
-            {" "}Use the reranker (week-10 improvement)</label>
+            {" "}Use the reranker (measured in week 10: no gain, so kept off)</label>
         </div>
         <p><button>Save settings</button> {msg && <span className="muted">{msg}</span>}</p>
       </form>
